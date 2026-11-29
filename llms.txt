@@ -1,19 +1,28 @@
-# Planet Tweaks
-> The Ultimate Competitive Windows Esports Optimization & Latency Architecture
+# Planet Tweaks v3.5.7
 
-Planet Tweaks (V3.0.4 NOVA TITAN) is a high-performance Windows OS kernel engineering suite tailored for competitive esports titles including Fortnite, Valorant, CS2, and Warzone.
+> Official Windows 10/11 desktop performance, input-studio, controller diagnostics, Fortnite configuration, and AI PC management utility.
+> Website: https://www.planettweaks.website
+> Download: https://www.planettweaks.website/downloads/PlanetTweaks_Setup_v3.5.7_Latest.exe
+> Version Manifest: https://www.planettweaks.website/version.json
 
-## Core Capabilities
-- **0ms Input Latency Engine**: Sub-millisecond hardware timestamp spinloops (`FastInputService`) for true 1ms precision and instantaneous key binding.
-- **1-Click Clip Compressor**: Instant FFmpeg transcoding of raw gameplay clips (.mp4, .mov, .mkv, .avi, .webm) into Discord-ready ~10MB videos using 720p (CRF 28) or 1080p Full HD Crisp Mode (CRF 26) with zero persistent background overhead.
-- **Headphone Volume Amplifier & Sub-Bass Studio**: Windows Audio Processing Object (APO) Loudness Equalization for +150% volume boost and +12dB 80Hz Deep Sub-Bass punch with full 1-click factory audio rollback.
-- **Random Tweaks Vault**: Curated esports optimizations from Chris Titus WinUtil, Hone, and ExitLag (Fast Startup killer, global background app freeze, tournament updates, telemetry stripper, TCP packet pacing, and RAM working set trimming).
-- **Pro Pack Optimization Profiles**: 1-Click verified competitive presets (Peterbot, Clix, Mero, AllInOne).
-- **Snap Tap (SOCD)**: Hardware-neutral simultaneous opposing cardinal direction resolution for instant counter-strafing.
-- **Safety Architecture**: Zero BCD touches, zero antivirus tampering, zero protected kernel modifications, and 100% reversible registry and service operations.
+## Overview
+Planet Tweaks is a free, lightweight Windows 10/11 (64-bit) desktop platform (~50 MB installer) engineered around one principle: measure what Windows actually reports, change only what can be verified, and restore exactly what was there before.
 
-## Architecture & Technology
-- Framework: .NET 10.0 WPF (C# 13, Windows x64)
-- Current Release: Version 3.0.4
-- Official Website: https://planettweakz.vercel.app
+## Core Capabilities in v3.5.7
+- **Original Planet Keyboard Input Studio**: Interactive 60% / TKL / Full mechanical keyboard and gaming mouse visualizer powered by passive WM_INPUT, with a master Keyboard Input power switch that cleanly orchestrates our native C++20 KeyEngine, saved key/media remaps, and Snap Tap (SOCD) without kernel filter drivers or stuck key-up states, alongside official Windows native repeat delay (0-3) and speed (0-31) controls.
+- **Original Planet Controller Studio**: 100% native read-only PS5 DualSense / DualShock 4 (Raw HID) and Xbox (XInput) interactive visualizer, 36-sector stick drift and circularity deviation lab, real Stopwatch-measured observed report cadence (Hz) and jitter (ms), analog trigger travel gauges, and read-only duplicate-input / virtual controller conflict diagnostics. Zero HidHide or unsigned HIDUSBF drivers.
+- **Fortnite Config Studio**: Auto-detects GameUserSettings.ini and FortniteClient-Win64-Shipping.exe, displays line-numbered Before/After live diff previews before writing, atomically patches verified GameUserSettings.ini settings and per-game Windows DirectX Dedicated GPU & Fullscreen Optimization flags, blocks edits while Fortnite is running, and provides exact SHA-256 & FileAttributes rollback.
+- **Clip Compressor (Guaranteed <= 25 MB 2-Pass Mode)**: Probes exact video duration via FFprobe/FFmpeg, calculates exact 2-pass libx264 bitrates targeting ~22.8 MB, verifies final output bytes <= 25 MB with an automatic tightened retry pass, and preserves original clips untouched.
+- **Planet AI Assistant (25 Verified Execute-Mode Tools)**: Free-tier cloud Gemini 4 / 3.8 Flash / 3.5 Lite model switcher, untrusted-data-contained Custom Rules drawer, formatted Markdown output, Windows Core Audio COM master volume with live readback verification, app/URL/folder launching, and strictly allowlisted single-statement diagnostic commands.
+- **System, Network & Customization Suite**: Native Windows WLAN Wi-Fi Neighbor Channel Scanner, DNS Optimizer, 14 Themes including Light Mode, Cosmetic Spec Switcher, ChronoBlock 0.500ms timer lock, Multi-Monitor Crosshair Studio (F10), Game Booster with 1-click app grouping and audio driver shield, Read-Only Health Center, and Multi-Device Windows NT Mouse Forensic Tracer.
 
+## Safety & Anti-Cheat Architecture
+- Zero kernel filter drivers, zero Interception/HidHide/unsigned HIDUSBF installs, zero BCD mutations, and zero Defender/Firewall/UAC/VBS/HVCI/TDR tampering.
+- Exact pre-mutation JSON snapshots and fail-closed rollback across registry and config files.
+- SHA-256 verified Windows installer published at https://www.planettweaks.website/version.json.
+
+## Pages
+- Homepage: https://www.planettweaks.website/
+- Account Sign In: https://www.planettweaks.website/login.html
+- Privacy Policy: https://www.planettweaks.website/privacy.html
+- Terms of Service: https://www.planettweaks.website/terms.html
