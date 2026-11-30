@@ -1,23 +1,23 @@
-# Planet Tweaks v3.5.8
+# Planet Tweaks v3.5.9
 
-> Official Windows 10/11 desktop performance, photorealistic input studio, controller diagnostics, clip compression, and AI PC management utility.
+> Official Windows 10/11 desktop performance, photorealistic input studio, controller diagnostics, clip compression, verified app debloat, and AI PC management utility.
 > Website: https://www.planettweaks.website
-> Download: https://www.planettweaks.website/downloads/PlanetTweaks_Setup_v3.5.8_Latest.exe
+> Download: https://www.planettweaks.website/downloads/PlanetTweaks_Setup_v3.5.9_Latest.exe
 > Version Manifest: https://www.planettweaks.website/version.json
 
 ## Overview
 Planet Tweaks is a free, lightweight Windows 10/11 (64-bit) desktop platform (~52 MB installer) engineered around one principle: measure what Windows actually reports, change only what can be verified, and restore exactly what was there before.
 
-## Core Capabilities in v3.5.8
-- **Unified Photorealistic Planet Input Studio**: Dedicated full-window studio launched from the Input Studio hub featuring photorealistic matte-black 87-key TKL keyboard + wireless esports mouse renders, smoothly floating PS5 DualSense & Xbox Series X|S renders with a 1-click Static Mode toggle, a floating frosted-glass 9-color RGB + Light brightness dock, live L2/R2 trigger gauges, moving thumbsticks, 36-sector circularity lab, foreground-only default monitoring (auto-pauses when minimized or alt-tabbed), and a master Keyboard Input power switch cleanly orchestrating our native C++20 KeyEngine, saved remaps, and Snap Tap (SOCD) without stuck key-up states.
-- **User-Mode Input Pipeline Controls (Zero Unsigned Kernel Drivers)**: Combines ChronoBlock 0.500ms timer resolution requests (displaying live OS timer resolution separately from the app request), transactional USB Selective Suspend OFF on your active power plan (documented powercfg /qh, /setacvalueindex, /setdcvalueindex with non-switching Undo), Xbox Game DVR Capture OFF (exact typed RegistryValueKind snapshot & readback verification), and official Windows Native Repeat (Delay 0 / Speed 31) with zero unsigned kernel filter drivers, zero HidHide, and zero HIDUSBF.
-- **Clip Compressor (Guaranteed <= 25 MB 2-Pass Mode)**: Probes exact video duration via FFprobe/FFmpeg, calculates exact 2-pass libx264 bitrates targeting ~22.8 MB, verifies final output bytes <= 25 MB with an automatic tightened retry pass, and preserves original clips untouched.
-- **Planet AI Assistant (25 Verified Execute-Mode Tools)**: Free-tier cloud Gemini 4 / 3.8 Flash / 3.5 Lite model switcher, untrusted-data-contained Custom Rules drawer, formatted Markdown output, Windows Core Audio COM master volume with live readback verification, app/URL/folder launching, and strictly allowlisted single-statement diagnostic commands.
-- **System, Network & Customization Suite**: Native Windows WLAN Wi-Fi Neighbor Channel Scanner, DNS Optimizer, 14 Themes including Light Mode, Cosmetic Spec Switcher, Multi-Monitor Crosshair Studio (F10), Game Booster with 1-click app grouping and audio driver shield, Read-Only Health Center, Single-Click Taskbar/Tray IPC Wake, and Multi-Device Windows NT Mouse Forensic Tracer.
+## Core Capabilities in v3.5.9
+- **Win11 Background-Safe 0.500ms Timer & Schema v2 Single-Hook KeyEngine**: Opts out of Windows 11 occluded timer throttling (`SetProcessInformation` `PROCESS_POWER_THROTTLING_IGNORE_TIMER_RESOLUTION=0`) before requesting `0.500ms` via `NtSetTimerResolution` with separate foreground vs background status reporting. Upgrades the native C++20 KeyEngine (`PlanetTweaks.KeyEngine.exe`) to Schema v2 (`12944` bytes) with Win32 auto-reset event ring wakeups (`<0.05ms`), single-consumer strictly ordered FIFO event dispatch, single keyboard hook ownership (zero dual managed+native keyboard hooks), PowerToys-exact `DUMMY_KEY` down+up suppression, and logical remapped key routing for Instant Build.
+- **DirectComposition GPU Crosshair & MPO Diagnostics**: Renders reticles through a pure COM DirectComposition surface (`WS_EX_NOREDIRECTIONBITMAP`, `DXGI_ALPHA_MODE_PREMULTIPLIED`) with explicit runtime HWND recreation fallback to GDI if composition fails, responsive Crosshair Studio preview, and honest Windows MPO (`OverlayTestMode`) diagnostics with explicit opt-in reversible recovery.
+- **Unified Photorealistic Planet Input Studio & Responsiveness Profile Slider**: Pixel-calibrated 87-key TKL keyboard + 5 clickable/hoverable mouse zones (`LMB`, `RMB`, `MMB`, `X2`, `X1`), honest millisecond key-event gap readouts (never fake hardware polling Hz), floating PS5 DualSense & Xbox Series X|S labs with 1-click Static Mode, 9-color frosted RGB dock, and a unified 0-3 Responsiveness Profile slider combining 0.500ms timer lock, USB Selective Suspend & USB/HID power-saving registry toggles (snapshot-before-mutate, zero `Disable-PnpDevice`), Core Esports OS Scheduling, official Windows Native Repeat (exact captured snapshot Undo), and strictly opt-in zero-wait FilterKeys Repeat Pro (`Flags=27, Wait=0ms, Bounce=0ms`).
+- **Verified App Debloat Suite**: Rebuilt Edge (v141-158+, zero forced browser killing), Chrome, Brave (incl. Leo AI), Discord (real JSON parser + exact file/Run snapshot Undo), separate Discord Application DSCP 46 QoS (`New-NetQosPolicy` for `Discord.exe` TCP/UDP with pre-existing policy checks), Spotify (both Desktop and Microsoft Store UWP `SpotifyAB.SpotifyMusic_*`), Razer, Logitech, and confirmed current-user-only verified Windows AppX removal.
+- **Clip Compressor (Verified <= 25 MB 2-Pass Mode) & Planet AI (25 Tools)**: FFprobe/FFmpeg 2-pass libx264 compression targeting ~22.8 MB, full edge-to-edge Planet AI with Gemini 4 / 3.8 Flash / 3.5 Lite switcher, Windows Core Audio COM volume control, 14 Themes + Light Mode, Native WLAN Wi-Fi Scanner, Read-Only Health Center, and 1-click Taskbar/Tray restore.
 
 ## Safety & Anti-Cheat Architecture
-- Zero kernel filter drivers, zero Interception/HidHide/unsigned HIDUSBF installs, zero BCD mutations, and zero Defender/Firewall/UAC/VBS/HVCI/TDR tampering.
-- Exact pre-mutation JSON snapshots and fail-closed rollback across registry and power settings.
+- Zero unsigned kernel filter drivers, zero Interception/HidHide/HIDUSBF installs, zero BCD mutations, and zero Defender/Firewall/UAC/VBS/HVCI/TDR tampering.
+- Exact 6-type `RegistryValueKind` pre-mutation snapshots, transactional rollback on mid-apply failures, and backup retention whenever Undo verification is incomplete.
 - SHA-256 verified Windows installer published at https://www.planettweaks.website/version.json.
 
 ## Pages

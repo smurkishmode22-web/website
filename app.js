@@ -1,8 +1,8 @@
 'use strict';
 
 (function () {
-  const DEFAULT_VERSION = '3.5.8';
-  const DEFAULT_DOWNLOAD_PATH = 'downloads/PlanetTweaks_Setup_v3.5.8_Latest.exe';
+  const DEFAULT_VERSION = '3.5.9';
+  const DEFAULT_DOWNLOAD_PATH = 'downloads/PlanetTweaks_Setup_v3.5.9_Latest.exe';
   let currentSha256 = '';
   let currentDownloadHref = DEFAULT_DOWNLOAD_PATH;
 
@@ -41,7 +41,7 @@
         shaBox.textContent = 'SHA-256: ' + currentSha256;
       }
     } catch (_) {
-      // Keep clean static v3.5.8 defaults if offline
+      // Keep clean static v3.5.9 defaults if offline
     }
   }
 
@@ -156,27 +156,27 @@
 
       if (checked.engine) {
         active++;
-        lines.push({ ln: 'C++', key: 'KeyEngine.exe -> ', next: 'Active (Zero-GC + Snap Tap)', prev: 'Off (stock keyboard)', changed: true });
+        lines.push({ ln: 'C++', key: 'KeyEngine.exe (Schema v2) -> ', next: 'Single-Hook Owner + Event-Driven Ring (<0.05ms)', prev: 'Off (stock keyboard)', changed: true });
       }
       if (checked.timer) {
         active++;
-        lines.push({ ln: 'TMR', key: 'NtSetTimerResolution -> ', next: '0.500ms Requested (live OS readback)', prev: 'Release app request', changed: true });
+        lines.push({ ln: 'TMR', key: 'NtSetTimerResolution + Win11 Opt-Out -> ', next: '0.500ms Background-Safe (IGNORE_TIMER_RESOLUTION=0)', prev: 'Release app request & restore throttling', changed: true });
       }
       if (checked.usb) {
         active++;
-        lines.push({ ln: 'USB', key: 'powercfg /setacvalueindex & /setdcvalueindex -> ', next: 'AC=0 / DC=0 (transactional)', prev: 'Captured scheme only (no plan switch)', changed: true });
+        lines.push({ ln: 'USB', key: 'USB Selective Suspend & HID Power -> ', next: 'AC=0 / DC=0 + EnhancedPowerManagement=0', prev: 'Exact scheme & registry snapshot restore', changed: true });
       }
-      if (checked.gamebar) {
+      if (checked.sched) {
         active++;
-        lines.push({ ln: 'DVR', key: 'Xbox Game DVR Capture (HKCU) -> ', next: 'AppCaptureEnabled & GameDVR_Enabled = 0', prev: 'Exact typed RegistryValueKind restore', changed: true });
+        lines.push({ ln: 'OS ', key: 'Core Esports OS Scheduling -> ', next: 'Win32PrioritySeparation=0x26, SystemResponsiveness=0', prev: 'Exact 4-value HKLM snapshot restore', changed: true });
       }
       if (checked.repeat) {
         active++;
-        lines.push({ ln: 'KBD', key: 'SystemParametersInfo Repeat -> ', next: 'Delay 0 · Speed 31 (1:1)', prev: 'Current Windows repeat', changed: true });
+        lines.push({ ln: 'KBD', key: 'Windows Repeat / Opt-In FilterKeys Pro -> ', next: 'Native 0/31 or Opt-In Flags=27 (Wait=0ms, Bounce=0ms)', prev: 'Exact SPI + 5-value snapshot restore', changed: true });
       }
       if (checked.static) {
         active++;
-        lines.push({ ln: 'GPU', key: 'Studio Float Animation -> ', next: 'Static Mode (0% render ticks)', prev: 'Smooth floating render', changed: true });
+        lines.push({ ln: 'GPU', key: 'DirectComposition Crosshair / Static Mode -> ', next: 'Hardware WS_EX_NOREDIRECTIONBITMAP + 0% float ticks', prev: 'GDI fallback / smooth float', changed: true });
       }
 
       if (countEl) {
