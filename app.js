@@ -1,8 +1,8 @@
 'use strict';
 
 (function () {
-  const DEFAULT_VERSION = '3.5.7';
-  const DEFAULT_DOWNLOAD_PATH = 'downloads/PlanetTweaks_Setup_v3.5.7_Latest.exe';
+  const DEFAULT_VERSION = '3.5.8';
+  const DEFAULT_DOWNLOAD_PATH = 'downloads/PlanetTweaks_Setup_v3.5.8_Latest.exe';
   let currentSha256 = '';
   let currentDownloadHref = DEFAULT_DOWNLOAD_PATH;
 
@@ -22,6 +22,11 @@
       document.querySelectorAll('[data-version-badge]').forEach(function (el) {
         el.textContent = 'v' + ver;
       });
+      if (typeof data.sizeMb === 'string' && data.sizeMb.trim()) {
+        document.querySelectorAll('[data-size-text]').forEach(function (el) {
+          el.textContent = data.sizeMb.trim();
+        });
+      }
       document.querySelectorAll('[data-download-trigger], #modalDirectDownloadBtn').forEach(function (el) {
         el.setAttribute('href', dlPath);
         el.setAttribute('download', 'PlanetTweaks_Setup_v' + ver + '_Latest.exe');
@@ -36,7 +41,7 @@
         shaBox.textContent = 'SHA-256: ' + currentSha256;
       }
     } catch (_) {
-      // Keep clean static v3.5.7 defaults if offline
+      // Keep clean static v3.5.8 defaults if offline
     }
   }
 
@@ -131,61 +136,60 @@
     });
   }
 
-  // 4. Section 04 Interactive Fortnite Live Diff Sandbox
-  function initFortniteDiffSandbox() {
-    const controls = document.getElementById('fortniteDiffControls');
-    const output = document.getElementById('fortniteDiffOutput');
-    const countEl = document.getElementById('diffChangeCount');
+  // 4. Section 04 Interactive Input Low-Latency Pipeline Inspector
+  function initInputPipelineSandbox() {
+    const controls = document.getElementById('inputPipelineControls');
+    const output = document.getElementById('inputPipelineOutput');
+    const countEl = document.getElementById('pipelineChangeCount');
     if (!controls || !output) return;
 
-    function renderDiff() {
+    function renderPipeline() {
       const checked = {};
-      controls.querySelectorAll('input[data-diff-key]').forEach(function (inp) {
-        checked[inp.getAttribute('data-diff-key')] = inp.checked;
+      controls.querySelectorAll('input[data-pipe-key]').forEach(function (inp) {
+        checked[inp.getAttribute('data-pipe-key')] = inp.checked;
       });
 
       const lines = [
-        { ln: '14', sec: '[/Script/FortniteGame.FortGameUserSettings]' }
+        { ln: '01', sec: '[Planet Input Studio · User-Mode Stack (Zero Unsigned Kernel Drivers)]' }
       ];
-      let pending = 0;
+      let active = 0;
 
-      if (checked.vsync) {
-        pending++;
-        lines.push({ ln: '28', key: 'bUseVSync=', next: 'False', prev: 'True', changed: true });
+      if (checked.engine) {
+        active++;
+        lines.push({ ln: 'C++', key: 'KeyEngine.exe -> ', next: 'Active (Zero-GC + Snap Tap)', prev: 'Off (stock keyboard)', changed: true });
       }
-      if (checked.blur) {
-        pending++;
-        lines.push({ ln: '31', key: 'bMotionBlur=', next: 'False', prev: 'True', changed: true });
+      if (checked.timer) {
+        active++;
+        lines.push({ ln: 'TMR', key: 'NtSetTimerResolution -> ', next: '0.500ms Requested (live OS readback)', prev: 'Release app request', changed: true });
       }
-      if (checked.foliage) {
-        pending++;
-        lines.push({ ln: '62', sec: '[ScalabilityGroups]' });
-        lines.push({ ln: '64', key: 'sg.FoliageQuality=', next: '0', prev: '3', changed: true });
+      if (checked.usb) {
+        active++;
+        lines.push({ ln: 'USB', key: 'powercfg /setacvalueindex & /setdcvalueindex -> ', next: 'AC=0 / DC=0 (transactional)', prev: 'Captured scheme only (no plan switch)', changed: true });
       }
-      if (checked.gpu) {
-        pending++;
-        lines.push({ ln: 'REG', key: 'DirectX\\UserGpuPreferences -> ', next: 'GpuPreference=2;', prev: '<absent>', changed: true });
+      if (checked.gamebar) {
+        active++;
+        lines.push({ ln: 'DVR', key: 'Xbox Game DVR Capture (HKCU) -> ', next: 'AppCaptureEnabled & GameDVR_Enabled = 0', prev: 'Exact typed RegistryValueKind restore', changed: true });
       }
-      if (checked.fso) {
-        pending++;
-        lines.push({ ln: 'REG', key: 'AppCompatFlags\\Layers -> ', next: '~ DISABLEDXMAXIMIZEDWINDOWEDMODE', prev: '<absent>', changed: true });
+      if (checked.repeat) {
+        active++;
+        lines.push({ ln: 'KBD', key: 'SystemParametersInfo Repeat -> ', next: 'Delay 0 · Speed 31 (1:1)', prev: 'Current Windows repeat', changed: true });
       }
-      if (checked.readonly) {
-        pending++;
-        lines.push({ ln: 'ATTR', key: 'GameUserSettings.ini ReadOnly -> ', next: 'Locked (Read-Only)', prev: 'Writable', changed: true });
+      if (checked.static) {
+        active++;
+        lines.push({ ln: 'GPU', key: 'Studio Float Animation -> ', next: 'Static Mode (0% render ticks)', prev: 'Smooth floating render', changed: true });
       }
 
       if (countEl) {
-        countEl.textContent = pending === 0
-          ? '0 pending changes (read-only)'
-          : pending + ' pending change' + (pending === 1 ? '' : 's') + ' (preview only)';
+        countEl.textContent = active === 0
+          ? '0 controls selected (100% stock)'
+          : active + ' active control' + (active === 1 ? '' : 's') + ' (reversible)';
       }
 
       output.innerHTML = '';
-      if (pending === 0) {
+      if (active === 0) {
         const empty = document.createElement('div');
         empty.className = 'diff-line';
-        empty.textContent = 'Toggle one or more verified settings on the left to inspect the exact diff.';
+        empty.textContent = 'Toggle one or more verified low-latency controls on the left to inspect its exact OS target.';
         output.appendChild(empty);
         return;
       }
@@ -213,7 +217,7 @@
           n.textContent = item.next;
           const o = document.createElement('span');
           o.className = 'diff-old';
-          o.textContent = '   (was ' + item.prev + ')';
+          o.textContent = '   (rollback: ' + item.prev + ')';
           wrap.appendChild(k);
           wrap.appendChild(n);
           wrap.appendChild(o);
@@ -223,8 +227,8 @@
       });
     }
 
-    controls.addEventListener('change', renderDiff);
-    renderDiff();
+    controls.addEventListener('change', renderPipeline);
+    renderPipeline();
   }
 
   // 5. Download Modal & Copy SHA-256
@@ -303,7 +307,7 @@
     hydrateManifest();
     initHeroPreview();
     initShowcaseTabs();
-    initFortniteDiffSandbox();
+    initInputPipelineSandbox();
     initDownloadAndCopy();
     initMobileMenu();
   });
