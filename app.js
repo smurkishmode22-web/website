@@ -1,8 +1,8 @@
 'use strict';
 
 (function () {
-  const DEFAULT_VERSION = '3.5.10';
-  const DEFAULT_DOWNLOAD_PATH = 'downloads/PlanetTweaks_Setup_v3.5.10_Latest.exe';
+  const DEFAULT_VERSION = '3.5.11';
+  const DEFAULT_DOWNLOAD_PATH = 'downloads/PlanetTweaks_Setup_v3.5.11_Latest.exe';
   let currentSha256 = '';
   let currentDownloadHref = DEFAULT_DOWNLOAD_PATH;
 
@@ -41,7 +41,7 @@
         shaBox.textContent = 'SHA-256: ' + currentSha256;
       }
     } catch (_) {
-      // Keep clean static v3.5.10 defaults if offline
+      // Keep clean static v3.5.11 defaults if offline
     }
   }
 
@@ -303,6 +303,95 @@
     });
   }
 
+  // 7. Live Supabase Cloud Session in Header & Mobile Nav
+  function initCloudAuthSession() {
+    const slot = document.getElementById('navAuthSlot');
+    const mobileSlot = document.getElementById('mobileAuthSlot');
+    if (!slot || !window.supabase) return;
+
+    const PT_SUPABASE_URL = 'https://lnpuoxttjixagtitksck.supabase.co';
+    const PT_SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxucHVveHR0aml4YWd0aXRrc2NrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU0NjQwNzUsImV4cCI6MjExMTA0MDA3NX0.CX37Vk7Q5zeJT2fgSvzUgLSdRMkjpui7Txu58yOuedA';
+    const ptClient = window.supabase.createClient(PT_SUPABASE_URL, PT_SUPABASE_ANON, {
+      auth: { flowType: 'pkce', persistSession: true, autoRefreshToken: true }
+    });
+
+    function esc(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function renderAuthState(session) {
+      if (!session || !session.user) {
+        slot.innerHTML = '<a href="login.html" class="btn btn-ghost" id="navSignInLink">Sign In</a>';
+        if (mobileSlot) mobileSlot.innerHTML = '<a href="login.html">Sign In</a>';
+        return;
+      }
+
+      const user = session.user;
+      const tag = user.user_metadata?.gamer_tag || user.user_metadata?.full_name || user.user_metadata?.name || (user.email ? user.email.split('@')[0] : 'Account');
+      const initial = (tag[0] || 'P').toUpperCase();
+
+      slot.innerHTML =
+        '<div class="nav-account-wrap">' +
+          '<button type="button" class="nav-account-pill" id="navAccountBtn" aria-expanded="false">' +
+            '<span class="nav-account-avatar">' + esc(initial) + '</span>' +
+            '<span class="nav-account-name">' + esc(tag) + '</span>' +
+            '<span class="nav-account-caret" aria-hidden="true">&#9662;</span>' +
+          '</button>' +
+          '<div class="nav-account-menu" id="navAccountMenu">' +
+            '<div class="nav-account-head">' +
+              '<strong>' + esc(tag) + '</strong>' +
+              '<span>' + esc(user.email || '') + '</span>' +
+              '<small>&#9679; Cloud Session Active</small>' +
+            '</div>' +
+            '<a href="login.html" class="nav-account-item">Account &amp; Desktop Sync</a>' +
+            '<button type="button" class="nav-account-item danger" id="navSignOutBtn">Sign Out</button>' +
+          '</div>' +
+        '</div>';
+
+      if (mobileSlot) {
+        mobileSlot.innerHTML =
+          '<a href="login.html">Account (' + esc(tag) + ')</a>' +
+          '<a href="#" id="mobileSignOutLink" style="color:#F87171;">Sign Out</a>';
+      }
+
+      const btn = document.getElementById('navAccountBtn');
+      const menu = document.getElementById('navAccountMenu');
+      const signOutBtn = document.getElementById('navSignOutBtn');
+      const mobileSignOut = document.getElementById('mobileSignOutLink');
+
+      if (btn && menu) {
+        btn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const open = !menu.classList.contains('open');
+          menu.classList.toggle('open', open);
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        document.addEventListener('click', function (e) {
+          if (!slot.contains(e.target)) {
+            menu.classList.remove('open');
+            btn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      async function doSignOut(e) {
+        if (e) e.preventDefault();
+        try { await ptClient.auth.signOut(); } catch (_) {}
+        renderAuthState(null);
+      }
+      if (signOutBtn) signOutBtn.addEventListener('click', doSignOut);
+      if (mobileSignOut) mobileSignOut.addEventListener('click', doSignOut);
+    }
+
+    ptClient.auth.onAuthStateChange(function (_event, session) {
+      renderAuthState(session);
+    });
+
+    ptClient.auth.getSession().then(function (res) {
+      renderAuthState(res && res.data ? res.data.session : null);
+    }).catch(function () {});
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     hydrateManifest();
     initHeroPreview();
@@ -310,5 +399,6 @@
     initInputPipelineSandbox();
     initDownloadAndCopy();
     initMobileMenu();
+    initCloudAuthSession();
   });
 })();

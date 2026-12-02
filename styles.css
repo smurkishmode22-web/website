@@ -1106,6 +1106,140 @@ button {
   color: var(--text);
 }
 
+/* Signed-in Cloud Account Pill & Dropdown */
+.nav-auth-slot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav-account-wrap {
+  position: relative;
+}
+
+.nav-account-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px 5px 6px;
+  border-radius: 999px;
+  border: 1px solid rgba(52, 211, 153, 0.34);
+  background: rgba(13, 20, 38, 0.85);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.nav-account-pill:hover {
+  border-color: var(--cyan);
+  background: rgba(18, 28, 52, 0.96);
+}
+
+.nav-account-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #43D5F5 0%, #34D399 100%);
+  color: #03101F;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+
+.nav-account-name {
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nav-account-caret {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.nav-account-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 230px;
+  background: rgba(13, 20, 38, 0.96);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 14px;
+  padding: 10px;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 24px 54px -16px rgba(0, 0, 0, 0.85);
+  z-index: 60;
+}
+
+.nav-account-menu.open {
+  display: block;
+}
+
+.nav-account-head {
+  padding: 6px 8px 10px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-account-head strong {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--text);
+}
+
+.nav-account-head span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+  word-break: break-all;
+}
+
+.nav-account-head small {
+  display: inline-block;
+  margin-top: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--emerald);
+}
+
+.nav-account-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.nav-account-item:hover {
+  background: rgba(67, 213, 245, 0.1);
+  color: var(--text);
+}
+
+.nav-account-item.danger {
+  color: #F87171;
+}
+
+.nav-account-item.danger:hover {
+  background: rgba(248, 113, 113, 0.12);
+}
+
 /* Responsive */
 @media (max-width: 960px) {
   .hero-grid,

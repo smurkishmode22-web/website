@@ -1,585 +1,1104 @@
 ﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign In & Register - Planet Tweaks Cloud</title>
-    <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: #0B0D13;
-            color: #F8FAFC;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 24px;
-            position: relative;
-            overflow-x: hidden;
-        }
-        .glow-orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(120px);
-            pointer-events: none;
-            opacity: 0.22;
-        }
-        .glow-top {
-            width: 480px;
-            height: 480px;
-            background: radial-gradient(circle, #38BDF8, #8B5CF6);
-            top: -150px;
-            left: 50%;
-            transform: translateX(-50%);
-        }
-        .glow-bottom {
-            width: 360px;
-            height: 360px;
-            background: radial-gradient(circle, #0284C7, transparent);
-            bottom: -100px;
-            right: 15%;
-        }
-        .login-card {
-            background: #131722;
-            border: 1px solid #1F2536;
-            border-radius: 20px;
-            padding: 36px 32px;
-            max-width: 440px;
-            width: 100%;
-            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.75), 0 0 40px rgba(56, 189, 248, 0.08);
-            position: relative;
-            z-index: 10;
-            text-align: center;
-        }
-        .login-logo {
-            font-size: 42px;
-            margin-bottom: 8px;
-            display: inline-block;
-            filter: drop-shadow(0 0 16px rgba(56, 189, 248, 0.6));
-        }
-        .login-title {
-            font-size: 24px;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-            margin-bottom: 6px;
-        }
-        .login-title span {
-            background: linear-gradient(135deg, #38BDF8 0%, #818CF8 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .login-subtitle {
-            font-size: 13px;
-            color: #94A3B8;
-            line-height: 1.5;
-            margin-bottom: 22px;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- build: 2026-12-01-v3.5.11 -->
+  <title>Planet Tweaks Cloud — Sign In & Account</title>
+  <meta name="theme-color" content="#070B16">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico?v=3.5.11">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png?v=3.5.11">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070B16;
+      --surface: rgba(13, 20, 38, 0.84);
+      --surface-solid: #0D1426;
+      --surface-elev: rgba(18, 28, 52, 0.92);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-strong: rgba(67, 213, 245, 0.36);
+      --text: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --cyan: #43D5F5;
+      --cyan-deep: #0EA5E9;
+      --emerald: #34D399;
+      --danger: #F87171;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Space Grotesk', 'Inter', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
 
-        /* Mode Tabs */
-        .auth-tabs {
-            display: flex;
-            background: #0E1118;
-            border: 1px solid #1E2330;
-            border-radius: 12px;
-            padding: 4px;
-            margin-bottom: 22px;
-            gap: 4px;
-        }
-        .auth-tab {
-            flex: 1;
-            background: transparent;
-            border: none;
-            color: #94A3B8;
-            font-size: 12.5px;
-            font-weight: 600;
-            padding: 8px 12px;
-            border-radius: 8px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-        .auth-tab.active {
-            background: #1E2536;
-            color: #38BDF8;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-        }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-        /* Form Inputs */
-        .form-group {
-            text-align: left;
-            margin-bottom: 14px;
-        }
-        .form-label {
-            display: block;
-            font-size: 11px;
-            font-weight: 700;
-            color: #94A3B8;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 6px;
-        }
-        .form-input {
-            width: 100%;
-            background: #0E1118;
-            border: 1px solid #1F2536;
-            border-radius: 10px;
-            padding: 11px 14px;
-            font-size: 13.5px;
-            color: #F8FAFC;
-            outline: none;
-            transition: border-color 0.2s, box-shadow 0.2s;
-            font-family: inherit;
-        }
-        .form-input:focus {
-            border-color: #38BDF8;
-            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
-        }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
 
-        /* Buttons */
-        .btn-primary {
-            width: 100%;
-            background: linear-gradient(135deg, #38BDF8 0%, #0284C7 100%);
-            border: none;
-            border-radius: 10px;
-            padding: 12px 18px;
-            color: #000000;
-            font-weight: 700;
-            font-size: 13.5px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            margin-top: 6px;
-            margin-bottom: 16px;
-            box-shadow: 0 4px 14px rgba(56, 189, 248, 0.35);
-            transition: transform 0.15s, box-shadow 0.15s;
-        }
-        .btn-primary:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 6px 20px rgba(56, 189, 248, 0.45);
-        }
-        .btn-primary:active {
-            transform: translateY(0);
-        }
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle at 18% 15%, rgba(67, 213, 245, 0.13), transparent 42%),
+        radial-gradient(circle at 82% 85%, rgba(52, 211, 153, 0.09), transparent 40%),
+        linear-gradient(rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+    }
 
-        .divider {
-            display: flex;
-            align-items: center;
-            text-align: center;
-            margin: 16px 0;
-            color: #475569;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            text-transform: uppercase;
-        }
-        .divider::before, .divider::after {
-            content: '';
-            flex: 1;
-            border-bottom: 1px solid #1F2536;
-        }
-        .divider span {
-            padding: 0 10px;
-        }
+    .top-bar {
+      position: relative;
+      z-index: 10;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 24px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
 
-        .btn-google {
-            width: 100%;
-            background: #0E1118;
-            border: 1px solid #1F2536;
-            border-radius: 10px;
-            padding: 11px 16px;
-            color: #F8FAFC;
-            font-weight: 600;
-            font-size: 13px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            transition: background 0.2s, border-color 0.2s;
-        }
-        .btn-google:hover {
-            background: #181D2A;
-            border-color: #38BDF8;
-        }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
 
-        /* Status & Alert Box */
-        .status-pill {
-            display: none;
-            padding: 12px 14px;
-            border-radius: 10px;
-            font-size: 12.5px;
-            margin-top: 14px;
-            line-height: 1.45;
-            text-align: left;
-        }
-        .status-loading {
-            background: rgba(56, 189, 248, 0.1);
-            border: 1px solid rgba(56, 189, 248, 0.3);
-            color: #38BDF8;
-        }
-        .status-success {
-            background: rgba(16, 185, 129, 0.1);
-            border: 1px solid rgba(16, 185, 129, 0.3);
-            color: #10B981;
-        }
-        .status-error {
-            background: rgba(239, 68, 68, 0.1);
-            border: 1px solid rgba(239, 68, 68, 0.3);
-            color: #F87171;
-        }
-        .spinner {
-            display: inline-block;
-            width: 14px;
-            height: 14px;
-            border: 2px solid currentColor;
-            border-top-color: transparent;
-            border-radius: 50%;
-            animation: spin 0.8s linear infinite;
-            vertical-align: middle;
-            margin-right: 6px;
-        }
-        @keyframes spin { to { transform: rotate(360deg); } }
+    .brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      box-shadow: 0 0 20px rgba(67, 213, 245, 0.25);
+    }
 
-        .back-link {
-            display: inline-block;
-            margin-top: 22px;
-            color: #64748B;
-            font-size: 12.5px;
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-        .back-link:hover {
-            color: #38BDF8;
-        }
-    </style>
+    .version-chip {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--cyan);
+      background: rgba(67, 213, 245, 0.1);
+      border: 1px solid rgba(67, 213, 245, 0.28);
+      border-radius: 999px;
+      padding: 3px 9px;
+    }
+
+    .back-home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-size: 0.86rem;
+      font-weight: 500;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(13, 20, 38, 0.65);
+      transition: all 0.18s ease;
+    }
+
+    .back-home-btn:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+      background: rgba(18, 28, 52, 0.9);
+    }
+
+    .auth-shell {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 24px 48px;
+    }
+
+    .auth-frame {
+      max-width: 960px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: 0 32px 80px -20px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+      overflow: hidden;
+    }
+
+    /* Left Showcase Column */
+    .auth-aside {
+      padding: 40px 36px;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(67, 213, 245, 0.14), transparent 55%),
+        radial-gradient(circle at 90% 90%, rgba(52, 211, 153, 0.08), transparent 50%),
+        rgba(7, 11, 22, 0.62);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      background: rgba(67, 213, 245, 0.09);
+      border: 1px solid rgba(67, 213, 245, 0.24);
+      padding: 6px 12px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+    }
+
+    .aside-title {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-top: 18px;
+      margin-bottom: 12px;
+    }
+
+    .aside-title span {
+      background: linear-gradient(120deg, #43D5F5 0%, #34D399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .aside-desc {
+      font-size: 0.92rem;
+      line-height: 1.62;
+      color: var(--text-secondary);
+    }
+
+    .perk-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .perk-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(13, 20, 38, 0.7);
+      border: 1px solid var(--border);
+    }
+
+    .perk-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: rgba(67, 213, 245, 0.12);
+      border: 1px solid rgba(67, 213, 245, 0.26);
+      color: var(--cyan);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .perk-item strong {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .perk-item span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .desktop-flow-banner {
+      display: none;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(67, 213, 245, 0.09);
+      border: 1px solid rgba(67, 213, 245, 0.28);
+      font-size: 0.8rem;
+      color: var(--cyan);
+      line-height: 1.45;
+    }
+
+    .desktop-flow-banner.visible { display: block; }
+
+    /* Right Auth Panel */
+    .auth-main {
+      padding: 40px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .panel-heading {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .panel-sub {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      margin-bottom: 22px;
+      line-height: 1.5;
+    }
+
+    .btn-google {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-google:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 20px 0;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .mode-switcher {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: rgba(7, 11, 22, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 18px;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 8px 10px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .mode-btn:hover { color: var(--text); }
+
+    .mode-btn.active {
+      background: rgba(67, 213, 245, 0.14);
+      color: var(--cyan);
+      box-shadow: inset 0 0 0 1px rgba(67, 213, 245, 0.34);
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      letter-spacing: 0.02em;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input {
+      width: 100%;
+      background: rgba(7, 11, 22, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 14px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(67, 213, 245, 0.14);
+    }
+
+    .input::placeholder { color: var(--text-muted); }
+
+    .toggle-pw {
+      position: absolute;
+      right: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 6px;
+    }
+
+    .toggle-pw:hover { color: var(--cyan); }
+
+    .btn-submit {
+      width: 100%;
+      margin-top: 6px;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #43D5F5 0%, #0EA5E9 100%);
+      color: #03101F;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 10px 26px -8px rgba(67, 213, 245, 0.55);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 32px -8px rgba(67, 213, 245, 0.7);
+    }
+
+    .btn-submit:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(18, 28, 52, 0.7);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.18s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-strong);
+      background: rgba(25, 38, 68, 0.9);
+    }
+
+    .btn-danger-ghost {
+      width: 100%;
+      padding: 10px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(248, 113, 113, 0.28);
+      background: rgba(248, 113, 113, 0.07);
+      color: var(--danger);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-danger-ghost:hover {
+      background: rgba(248, 113, 113, 0.14);
+      border-color: rgba(248, 113, 113, 0.5);
+    }
+
+    .status-box {
+      display: none;
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    .status-box.show { display: block; }
+    .status-loading {
+      background: rgba(67, 213, 245, 0.09);
+      border: 1px solid rgba(67, 213, 245, 0.28);
+      color: var(--cyan);
+    }
+    .status-success {
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.32);
+      color: var(--emerald);
+    }
+    .status-error {
+      background: rgba(248, 113, 113, 0.1);
+      border: 1px solid rgba(248, 113, 113, 0.34);
+      color: var(--danger);
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 13px;
+      height: 13px;
+      border: 2px solid currentColor;
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      vertical-align: -2px;
+      margin-right: 7px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Signed-In Account View */
+    .account-view { display: none; flex-direction: column; gap: 16px; }
+    .account-view.active { display: flex; }
+
+    .account-card {
+      padding: 18px;
+      border-radius: 16px;
+      background: rgba(7, 11, 22, 0.76);
+      border: 1px solid rgba(52, 211, 153, 0.32);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .account-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #43D5F5 0%, #34D399 100%);
+      color: #03101F;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .account-meta strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .account-meta span {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+      word-break: break-all;
+    }
+
+    .account-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--emerald);
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      border-radius: 999px;
+      padding: 3px 9px;
+    }
+
+    .account-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    @media (max-width: 820px) {
+      .auth-frame { grid-template-columns: 1fr; }
+      .auth-aside { border-right: none; border-bottom: 1px solid var(--border); padding: 28px 24px; }
+      .auth-main { padding: 28px 24px; }
+      .aside-title { font-size: 1.65rem; }
+    }
+  </style>
 </head>
 <body>
-    <div class="glow-orb glow-top"></div>
-    <div class="glow-orb glow-bottom"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
 
-    <div class="login-card" id="loginCard">
-        <div class="login-logo">🪐</div>
-        <h1 class="login-title">Planet <span>Tweaks</span></h1>
-        <p class="login-subtitle">Sync your GamerTag, esports pro packs, and cloud presets directly with the desktop app.</p>
+  <header class="top-bar">
+    <a href="index.html" class="brand">
+      <img src="logo.png" alt="Planet Tweaks">
+      <span>Planet Tweaks</span>
+      <span class="version-chip">v3.5.11</span>
+    </a>
+    <a href="index.html" class="back-home-btn">&larr; Back to Home</a>
+  </header>
 
-        <!-- Mode Navigation -->
-        <div class="auth-tabs">
-            <button class="auth-tab active" id="tabSignIn" onclick="switchMode('signin')">Sign In</button>
-            <button class="auth-tab" id="tabSignUp" onclick="switchMode('signup')">Create Account</button>
-            <button class="auth-tab" id="tabMagic" onclick="switchMode('magic')">Magic Link</button>
+  <main class="auth-shell">
+    <section class="auth-frame" aria-label="Planet Tweaks Cloud Authentication">
+      <aside class="auth-aside">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span>PLANET CLOUD IDENTITY</span>
+          </div>
+          <h1 class="aside-title">Your rig.<br><span>Synced everywhere.</span></h1>
+          <p class="aside-desc">
+            Sign in once to unlock Planet AI Execute Mode, save your GamerTag &amp; peripheral calibration profile, and carry your esports setup seamlessly into Planet Tweaks Desktop.
+          </p>
         </div>
 
-        <!-- Form Container -->
-        <form id="authForm" onsubmit="handleAuthSubmit(event)">
-            <div class="form-group" id="tagGroup" style="display: none;">
-                <label class="form-label">GamerTag / Display Name</label>
-                <input type="text" id="gamerTagInput" class="form-input" placeholder="e.g. ClixFN, Peterbot" autocomplete="nickname">
+        <div class="perk-list">
+          <div class="perk-item">
+            <div class="perk-icon">AI</div>
+            <div>
+              <strong>26-Tool Planet AI Access</strong>
+              <span>Free-tier Gemini Cloud with verified read-only DIAGNOSE &amp; SafetyPolicy execution.</span>
             </div>
-
-            <div class="form-group">
-                <label class="form-label">Email Address</label>
-                <input type="email" id="emailInput" class="form-input" placeholder="gamer@planettweaks.com" required autocomplete="email">
+          </div>
+          <div class="perk-item">
+            <div class="perk-icon">HZ</div>
+            <div>
+              <strong>Hardware-Aware Profiles</strong>
+              <span>Persists your Mouse Polling Hz, switch type, custom themes, and setup codes.</span>
             </div>
-
-            <div class="form-group" id="passwordGroup">
-                <label class="form-label">Password</label>
-                <input type="password" id="passwordInput" class="form-input" placeholder="••••••••" autocomplete="current-password">
+          </div>
+          <div class="perk-item">
+            <div class="perk-icon">PK</div>
+            <div>
+              <strong>Zero-Trust Desktop Handoff</strong>
+              <span>PKCE OAuth + single-use state token verification for safe localhost desktop sync.</span>
             </div>
+          </div>
+        </div>
 
-            <button type="submit" class="btn-primary" id="submitBtn">
-                <span id="btnText">⚡ Sign In to Cloud</span>
-            </button>
-        </form>
+        <div id="desktopFlowBanner" class="desktop-flow-banner">
+          <strong>Desktop Sign-In Requested:</strong> Once authenticated, this tab will securely hand off your verified session back to Planet Tweaks on your PC.
+        </div>
+      </aside>
 
-        <div class="divider"><span>Or</span></div>
+      <div class="auth-main">
+        <!-- Form View (Signed Out) -->
+        <div id="signedOutView">
+          <h2 class="panel-heading" id="panelHeading">Welcome back</h2>
+          <p class="panel-sub" id="panelSub">Sign in to your Planet Tweaks Cloud account or continue with Google.</p>
 
-        <button class="btn-google" id="googleBtn" type="button" onclick="handleGoogleSignIn()">
-            <svg width="18" height="18" viewBox="0 0 18 18">
-                <path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.616z"/>
-                <path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z"/>
-                <path fill="#FBBC05" d="M3.964 10.707c-.18-.54-.282-1.117-.282-1.707s.102-1.167.282-1.707V4.961H.957C.347 6.173 0 7.548 0 9s.347 2.827.957 4.039l3.007-2.332z"/>
-                <path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.961L3.964 7.293C4.672 5.166 6.656 3.58 9 3.58z"/>
+          <button type="button" class="btn-google" id="googleBtn">
+            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+              <path fill="#4285F4" d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.616z"/>
+              <path fill="#34A853" d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332C2.438 15.983 5.482 18 9 18z"/>
+              <path fill="#FBBC05" d="M3.964 10.707c-.18-.54-.282-1.117-.282-1.707s.102-1.167.282-1.707V4.961H.957C.347 6.173 0 7.548 0 9s.347 2.827.957 4.039l3.007-2.332z"/>
+              <path fill="#EA4335" d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0 5.482 0 2.438 2.017.957 4.961L3.964 7.293C4.672 5.166 6.656 3.58 9 3.58z"/>
             </svg>
-            Continue with Google
-        </button>
+            <span>Continue with Google</span>
+          </button>
 
-        <div id="statusPill" class="status-pill"></div>
+          <div class="divider"><span>Or continue with email</span></div>
 
-        <a href="index.html" class="back-link">← Return to Planet Tweaks Home</a>
-    </div>
+          <div class="mode-switcher" role="tablist" aria-label="Authentication mode">
+            <button type="button" class="mode-btn active" id="tabSignIn" data-mode="signin">Sign In</button>
+            <button type="button" class="mode-btn" id="tabSignUp" data-mode="signup">Create Account</button>
+            <button type="button" class="mode-btn" id="tabMagic" data-mode="magic">Magic Link</button>
+          </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script>
-        const SUPABASE_URL = "https://lnpuoxttjixagtitksck.supabase.co";
-        const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxucHVveHR0aml4YWd0aXRrc2NrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU0NjQwNzUsImV4cCI6MjExMTA0MDA3NX0.CX37Vk7Q5zeJT2fgSvzUgLSdRMkjpui7Txu58yOuedA";
+          <form id="authForm">
+            <div class="field" id="tagGroup" style="display:none;">
+              <label for="gamerTagInput">GamerTag / Display Name</label>
+              <input type="text" id="gamerTagInput" class="input" placeholder="e.g. Zachy, ClixFN" autocomplete="nickname">
+            </div>
 
-        const supabaseSdk = window.supabase;
-        const supabaseClient = supabaseSdk
-            ? supabaseSdk.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
-                auth: { flowType: 'pkce', detectSessionInUrl: true }
-            })
-            : null;
+            <div class="field">
+              <label for="emailInput">Email Address</label>
+              <input type="email" id="emailInput" class="input" placeholder="you@example.com" required autocomplete="email">
+            </div>
 
-        function escapeHtml(str) {
-            return String(str || '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
+            <div class="field" id="passwordGroup">
+              <label for="passwordInput">Password</label>
+              <div class="input-wrap">
+                <input type="password" id="passwordInput" class="input" placeholder="Enter your password" required autocomplete="current-password" style="padding-right:58px;">
+                <button type="button" class="toggle-pw" id="togglePwBtn">SHOW</button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-submit" id="submitBtn">
+              <span id="submitText">Sign In to Planet Cloud</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Account Hub View (Signed In) -->
+        <div id="signedInView" class="account-view">
+          <div>
+            <h2 class="panel-heading" id="signedInTitle">You're signed in</h2>
+            <p class="panel-sub" id="signedInSub">Your Planet Tweaks Cloud session is active in this browser.</p>
+          </div>
+
+          <div class="account-card">
+            <div class="account-avatar" id="acctAvatar">P</div>
+            <div class="account-meta">
+              <strong id="acctTag">PlanetGamer</strong>
+              <span id="acctEmail"></span>
+              <div class="account-pill" id="acctBadge">&#9679; Cloud Session Active</div>
+            </div>
+          </div>
+
+          <div class="account-actions">
+            <a href="index.html" class="btn-submit" style="text-decoration:none;" id="continueHomeBtn">Continue to Homepage &rarr;</a>
+            <button type="button" class="btn-secondary" id="syncDesktopBtn" style="display:none;">Sync Session to Planet Tweaks Desktop</button>
+            <button type="button" class="btn-danger-ghost" id="signOutBtn">Sign Out</button>
+          </div>
+        </div>
+
+        <div id="statusBox" class="status-box" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    (function () {
+      const SUPABASE_URL = 'https://lnpuoxttjixagtitksck.supabase.co';
+      const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxucHVveHR0aml4YWd0aXRrc2NrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU0NjQwNzUsImV4cCI6MjExMTA0MDA3NX0.CX37Vk7Q5zeJT2fgSvzUgLSdRMkjpui7Txu58yOuedA';
+      const EXPECTED_CALLBACK_PORT = '51789';
+
+      const ptSdk = window.supabase;
+      const ptClient = ptSdk
+        ? ptSdk.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+            auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true, autoRefreshToken: true }
+          })
+        : null;
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const urlPort = urlParams.get('port');
+      const urlState = urlParams.get('state');
+      try {
+        if (urlState) sessionStorage.setItem('pt_oauth_state', urlState);
+      } catch (_) {}
+
+      const suppliedPort = urlPort || (function () { try { return sessionStorage.getItem('pt_oauth_port'); } catch (_) { return null; } })();
+      const oauthState = urlState || (function () { try { return sessionStorage.getItem('pt_oauth_state') || ''; } catch (_) { return ''; } })();
+
+      // Strict separation: desktop localhost handoff ONLY runs when explicitly initiated by Planet Tweaks Desktop
+      const isDesktopFlow = Boolean(suppliedPort || oauthState);
+      const callbackPortValid = !suppliedPort || suppliedPort === EXPECTED_CALLBACK_PORT;
+
+      if (isDesktopFlow) {
+        const banner = document.getElementById('desktopFlowBanner');
+        if (banner) banner.classList.add('visible');
+      }
+
+      let currentMode = 'signin';
+      let currentSession = null;
+      let desktopSynced = false;
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatError(err, fallback) {
+        const raw = (err && (err.message || String(err))) || fallback || 'Authentication request failed.';
+        const lower = raw.toLowerCase();
+        if (lower.includes('failed to fetch') || lower.includes('networkerror') || lower.includes('load failed')) {
+          return 'Cloud authentication server is currently unreachable. Check your internet connection and retry.';
         }
+        return escapeHtml(raw);
+      }
 
-        function formatCloudError(err, fallback) {
-            const raw = (err && (err.message || String(err))) || fallback || 'Cloud request failed.';
-            const lower = raw.toLowerCase();
-            if (lower.includes('failed to fetch') || lower.includes('networkerror') || lower.includes('load failed') || lower.includes('err_name_not_resolved')) {
-                return 'Cloud authentication server is currently unreachable — check your connection or use Offline Guest Mode in Planet Tweaks.';
-            }
-            return escapeHtml(raw);
-        }
+      function setStatus(htmlMsg, type) {
+        const box = document.getElementById('statusBox');
+        if (!box) return;
+        box.className = 'status-box show status-' + (type || 'loading');
+        box.innerHTML = (type === 'loading' ? '<span class="spinner"></span>' : '') + htmlMsg;
+      }
 
-        const EXPECTED_CALLBACK_PORT = '51789';
-        const urlParams = new URLSearchParams(window.location.search);
-        const suppliedPort =
-            urlParams.get('port') ||
-            sessionStorage.getItem('pt_oauth_port');
-        const callbackPort = EXPECTED_CALLBACK_PORT;
-        const callbackPortValid =
-            !suppliedPort || suppliedPort === EXPECTED_CALLBACK_PORT;
-        const oauthState = urlParams.get('state') || sessionStorage.getItem('pt_oauth_state') || '';
+      function hideStatus() {
+        const box = document.getElementById('statusBox');
+        if (box) box.className = 'status-box';
+      }
+
+      function resolveGamerTag(user) {
+        return (user && (user.user_metadata?.gamer_tag || user.user_metadata?.full_name || user.user_metadata?.name))
+          || (user && user.email ? user.email.split('@')[0] : 'PlanetGamer');
+      }
+
+      function clearDesktopFlowSessionStorage() {
         try {
-            if (urlParams.get('state')) sessionStorage.setItem('pt_oauth_state', oauthState);
-        } catch (e) {}
+          sessionStorage.removeItem('pt_oauth_port');
+          sessionStorage.removeItem('pt_oauth_state');
+        } catch (_) {}
+      }
 
-        let currentMode = 'signin'; // 'signin' | 'signup' | 'magic'
+      function renderSignedOut() {
+        currentSession = null;
+        desktopSynced = false;
+        document.getElementById('signedOutView').style.display = 'block';
+        document.getElementById('signedInView').classList.remove('active');
+      }
 
-        function setStatus(msg, type = 'loading') {
-            const pill = document.getElementById('statusPill');
-            pill.style.display = 'block';
-            pill.className = `status-pill status-${type}`;
-            pill.innerHTML = (type === 'loading' ? '<span class="spinner"></span>' : '') + msg;
+      async function handoffToDesktop(session) {
+        if (!session || !session.user) return false;
+        if (!callbackPortValid) {
+          setStatus('Invalid desktop sign-in callback port. Please restart Sign In from Planet Tweaks Desktop.', 'error');
+          return false;
         }
-
-        function hideStatus() {
-            document.getElementById('statusPill').style.display = 'none';
+        if (!oauthState) {
+          setStatus('Invalid desktop sign-in callback state. Please restart Sign In from Planet Tweaks Desktop.', 'error');
+          return false;
         }
-
-        window.switchMode = function(mode) {
-            currentMode = mode;
-            hideStatus();
-            document.getElementById('tabSignIn').className = 'auth-tab' + (mode === 'signin' ? ' active' : '');
-            document.getElementById('tabSignUp').className = 'auth-tab' + (mode === 'signup' ? ' active' : '');
-            document.getElementById('tabMagic').className = 'auth-tab' + (mode === 'magic' ? ' active' : '');
-
-            const tagGroup = document.getElementById('tagGroup');
-            const passwordGroup = document.getElementById('passwordGroup');
-            const submitBtn = document.getElementById('submitBtn');
-            const btnText = document.getElementById('btnText');
-
-            if (mode === 'signin') {
-                tagGroup.style.display = 'none';
-                passwordGroup.style.display = 'block';
-                document.getElementById('passwordInput').required = true;
-                btnText.textContent = '⚡ Sign In to Cloud';
-            } else if (mode === 'signup') {
-                tagGroup.style.display = 'block';
-                passwordGroup.style.display = 'block';
-                document.getElementById('passwordInput').required = true;
-                btnText.textContent = '✨ Create Free Account';
-            } else if (mode === 'magic') {
-                tagGroup.style.display = 'none';
-                passwordGroup.style.display = 'none';
-                document.getElementById('passwordInput').required = false;
-                btnText.textContent = '📨 Send 1-Click Magic Link';
-            }
+        const user = session.user;
+        const gamerTag = resolveGamerTag(user);
+        const payload = {
+          idToken: session.access_token || '',
+          refreshToken: session.refresh_token || '',
+          email: user.email || '',
+          displayName: gamerTag,
+          localId: user.id || '',
+          photoUrl: user.user_metadata?.avatar_id || user.user_metadata?.avatar_url || '',
+          state: oauthState
         };
 
-        async function syncSessionWithDesktop(user, session) {
-            if (!callbackPortValid) {
-                setStatus(
-                    'Invalid desktop sign-in callback. Please restart sign-in from Planet Tweaks.',
-                    'error'
-                );
-                return;
-            }
-            const gamerTag = user.user_metadata?.gamer_tag || user.user_metadata?.full_name || user.user_metadata?.name || (user.email ? user.email.split('@')[0] : 'PlanetGamer');
-            const activeState = oauthState || (function() { try { return sessionStorage.getItem('pt_oauth_state') || ''; } catch (e) { return ''; } })();
-            const payload = {
-                idToken: session?.access_token || '',
-                refreshToken: session?.refresh_token || '',
-                email: user.email || '',
-                displayName: gamerTag,
-                localId: user.id || '',
-                photoUrl: user.user_metadata?.avatar_id || user.user_metadata?.avatar_url || '',
-                state: activeState
-            };
-
-            setStatus('Syncing session with Planet Tweaks Desktop...', 'loading');
-
-            try {
-                const response = await fetch(`http://127.0.0.1:${callbackPort}/callback?state=${encodeURIComponent(activeState)}`, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-PlanetTweaks-State': activeState
-                    },
-                    body: JSON.stringify(payload)
-                });
-
-                if (response.ok) {
-                    document.getElementById('loginCard').innerHTML = `
-                        <div class="login-logo" style="color: #10B981;">✅</div>
-                        <h1 class="login-title" style="color: #10B981;">AUTHENTICATED!</h1>
-                        <p class="login-subtitle">Welcome back, <strong id="authGamerTag"></strong>!<br>Your cloud session is now locked in and active in Planet Tweaks.</p>
-                        <p style="font-size: 13.5px; color: #38BDF8; font-weight: 700; margin-top: 14px;">You can close this tab and return to the game.</p>
-                    `;
-                    const tagEl = document.getElementById('authGamerTag'); if (tagEl) tagEl.textContent = gamerTag; return true;
-                }
-            } catch (desktopErr) {
-                console.log('Desktop listener not reachable or web-only sign in:', desktopErr);
-            }
-
-            setStatus(`<strong>✓ Welcome, ${escapeHtml(gamerTag)}!</strong><br>Logged in successfully.`, 'success');
-            return false;
+        setStatus('Syncing verified session with Planet Tweaks Desktop...', 'loading');
+        try {
+          const resp = await fetch(`http://127.0.0.1:${EXPECTED_CALLBACK_PORT}/callback?state=${encodeURIComponent(oauthState)}`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-PlanetTweaks-State': oauthState
+            },
+            body: JSON.stringify(payload)
+          });
+          if (resp.ok) {
+            desktopSynced = true;
+            clearDesktopFlowSessionStorage();
+            const badge = document.getElementById('acctBadge');
+            const title = document.getElementById('signedInTitle');
+            const sub = document.getElementById('signedInSub');
+            if (badge) badge.textContent = '● Connected to Planet Tweaks Desktop';
+            if (title) title.textContent = 'Desktop App Connected!';
+            if (sub) sub.textContent = 'Your cloud session is locked into Planet Tweaks on your PC. You can close this tab or continue to the homepage.';
+            setStatus('<strong>Authenticated!</strong> Session synced cleanly to Planet Tweaks Desktop.', 'success');
+            return true;
+          }
+          setStatus('Desktop app rejected the callback state. Please click Sign In inside Planet Tweaks again.', 'error');
+          return false;
+        } catch (_) {
+          setStatus('Planet Tweaks Desktop listener was not detected. You are still signed in on the web — click "Sync Session" once the app is open.', 'error');
+          return false;
         }
+      }
 
-        window.handleAuthSubmit = async function(e) {
-            e.preventDefault();
-            const email = document.getElementById('emailInput').value.trim();
-            const password = document.getElementById('passwordInput').value;
-            const gamerTag = document.getElementById('gamerTagInput').value.trim() || email.split('@')[0];
+      async function renderSignedIn(session, triggerDesktopHandoff) {
+        if (!session || !session.user) {
+          renderSignedOut();
+          return;
+        }
+        currentSession = session;
+        const user = session.user;
+        const gamerTag = resolveGamerTag(user);
 
-            if (!email) return;
-            if (!supabaseClient) {
-                setStatus('⚠️ Cloud authentication SDK failed to load. Check your internet connection or use Offline Guest Mode in Planet Tweaks.', 'error');
-                return;
-            }
+        document.getElementById('signedOutView').style.display = 'none';
+        document.getElementById('signedInView').classList.add('active');
+        document.getElementById('acctTag').textContent = gamerTag;
+        document.getElementById('acctEmail').textContent = user.email || '';
+        document.getElementById('acctAvatar').textContent = (gamerTag[0] || 'P').toUpperCase();
 
-            if (currentMode === 'signin') {
-                setStatus('Signing in...', 'loading');
-                try {
-                    const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
-                    if (error) {
-                        if (error.message.includes('Invalid login credentials')) {
-                            setStatus('⚠️ Invalid email or password. If you don’t have an account yet, click "Create Account" above!', 'error');
-                        } else {
-                            setStatus('⚠️ ' + formatCloudError(error, 'Login error occurred.'), 'error');
-                        }
-                        return;
-                    }
-                    if (data?.user && data?.session) {
-                        await syncSessionWithDesktop(data.user, data.session);
-                    }
-                } catch (err) {
-                    setStatus('⚠️ ' + formatCloudError(err, 'Login error occurred.'), 'error');
-                }
-            } else if (currentMode === 'signup') {
-                setStatus('Creating account...', 'loading');
-                try {
-                    const { data, error } = await supabaseClient.auth.signUp({
-                        email,
-                        password,
-                        options: {
-                            data: { full_name: gamerTag }
-                        }
-                    });
-                    if (error) {
-                        if (error.message.toLowerCase().includes('already registered')) {
-                            setStatus('ℹ️ This email is already registered! Switched to Sign In — please enter your password.', 'loading');
-                            switchMode('signin');
-                            return;
-                        }
-                        setStatus('⚠️ ' + formatCloudError(error, 'Signup failed.'), 'error');
-                        return;
-                    }
-                    if (data?.session && data?.user) {
-                        await syncSessionWithDesktop(data.user, data.session);
-                    } else if (data?.user && !data?.session) {
-                        setStatus(`📩 Verification email sent to <strong>${escapeHtml(email)}</strong>! Please click the link in your email to confirm your account.`, 'success');
-                    }
-                } catch (err) {
-                    setStatus('⚠️ ' + formatCloudError(err, 'Signup failed.'), 'error');
-                }
-            } else if (currentMode === 'magic') {
-                if (!callbackPortValid) {
-                    setStatus(
-                        'Invalid desktop sign-in callback. Please restart sign-in from Planet Tweaks.',
-                        'error'
-                    );
-                    return;
-                }
-                setStatus('Sending 1-click magic link...', 'loading');
-                try {
-                    const redirectUrl = window.location.origin + window.location.pathname + `?port=${EXPECTED_CALLBACK_PORT}` + (oauthState ? `&state=${encodeURIComponent(oauthState)}` : '');
-                    const { error } = await supabaseClient.auth.signInWithOtp({
-                        email,
-                        options: { emailRedirectTo: redirectUrl }
-                    });
-                    if (error) throw error;
-                    setStatus(`✨ Magic Link sent to <strong>${escapeHtml(email)}</strong>! Check your inbox to log in instantly.`, 'success');
-                } catch (err) {
-                    setStatus('⚠️ ' + formatCloudError(err, 'Could not send magic link.'), 'error');
-                }
-            }
-        };
+        const syncBtn = document.getElementById('syncDesktopBtn');
+        if (syncBtn) syncBtn.style.display = isDesktopFlow ? 'inline-flex' : 'none';
 
-        window.handleGoogleSignIn = async function() {
-            if (!callbackPortValid) {
-                setStatus(
-                    'Invalid desktop sign-in callback. Please restart sign-in from Planet Tweaks.',
-                    'error'
-                );
-                return;
-            }
-            if (!supabaseClient) {
-                setStatus('⚠️ Cloud authentication SDK failed to load. Check your internet connection or use Offline Guest Mode in Planet Tweaks.', 'error');
-                return;
-            }
-            setStatus('Connecting to Google...', 'loading');
-            try {
-                const qs = `?port=${EXPECTED_CALLBACK_PORT}` + (oauthState ? `&state=${encodeURIComponent(oauthState)}` : '');
-                const redirectTo = window.location.origin + window.location.pathname + qs;
-                const { error } = await supabaseClient.auth.signInWithOAuth({
-                    provider: 'google',
-                    options: {
-                        redirectTo: redirectTo,
-                        queryParams: { prompt: 'select_account' }
-                    }
-                });
-                if (error) {
-                    if (error.message.includes('not enabled')) {
-                        setStatus('ℹ️ Google OAuth is pending cloud setup. Please sign in with your email & password above!', 'error');
-                    } else {
-                        throw error;
-                    }
-                }
-            } catch (err) {
-                console.error(err);
-                setStatus('⚠️ ' + formatCloudError(err, 'Google sign-in was cancelled or blocked.'), 'error');
-            }
-        };
+        if (isDesktopFlow && triggerDesktopHandoff && !desktopSynced) {
+          await handoffToDesktop(session);
+        } else if (!isDesktopFlow) {
+          document.getElementById('signedInTitle').textContent = 'Signed in to Planet Cloud';
+          document.getElementById('signedInSub').textContent = 'Your account is active across planettweaks.website.';
+          document.getElementById('acctBadge').textContent = '● Cloud Session Active';
+        }
+      }
 
-        window.addEventListener('load', async () => {
-            if (!supabaseClient) return;
-            try {
-                const { data: { session } } = await supabaseClient.auth.getSession();
-                if (session && session.user) {
-                    await syncSessionWithDesktop(session.user, session);
-                }
-            } catch (e) {
-                console.warn('Session check error:', e);
-            }
+      function switchMode(mode) {
+        currentMode = mode;
+        hideStatus();
+        document.querySelectorAll('.mode-btn').forEach(function (btn) {
+          btn.classList.toggle('active', btn.dataset.mode === mode);
         });
-    </script>
+        const tagGroup = document.getElementById('tagGroup');
+        const pwGroup = document.getElementById('passwordGroup');
+        const pwInput = document.getElementById('passwordInput');
+        const heading = document.getElementById('panelHeading');
+        const sub = document.getElementById('panelSub');
+        const submitText = document.getElementById('submitText');
+
+        if (mode === 'signin') {
+          tagGroup.style.display = 'none';
+          pwGroup.style.display = 'block';
+          pwInput.required = true;
+          pwInput.autocomplete = 'current-password';
+          heading.textContent = 'Welcome back';
+          sub.textContent = 'Sign in to your Planet Tweaks Cloud account or continue with Google.';
+          submitText.textContent = 'Sign In to Planet Cloud';
+        } else if (mode === 'signup') {
+          tagGroup.style.display = 'block';
+          pwGroup.style.display = 'block';
+          pwInput.required = true;
+          pwInput.autocomplete = 'new-password';
+          heading.textContent = 'Create free account';
+          sub.textContent = 'Reserve your GamerTag and unlock 26-tool Planet AI & cloud profiles.';
+          submitText.textContent = 'Create Planet Cloud Account';
+        } else {
+          tagGroup.style.display = 'none';
+          pwGroup.style.display = 'none';
+          pwInput.required = false;
+          heading.textContent = 'Passwordless Magic Link';
+          sub.textContent = 'We will email you a secure 1-click sign-in link — no password required.';
+          submitText.textContent = 'Send 1-Click Magic Link';
+        }
+      }
+
+      document.querySelectorAll('.mode-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () { switchMode(btn.dataset.mode); });
+      });
+
+      const togglePwBtn = document.getElementById('togglePwBtn');
+      if (togglePwBtn) {
+        togglePwBtn.addEventListener('click', function () {
+          const pw = document.getElementById('passwordInput');
+          if (!pw) return;
+          const isHidden = pw.type === 'password';
+          pw.type = isHidden ? 'text' : 'password';
+          togglePwBtn.textContent = isHidden ? 'HIDE' : 'SHOW';
+        });
+      }
+
+      document.getElementById('authForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        if (!ptClient) {
+          setStatus('Cloud authentication SDK failed to load. Check your connection and reload.', 'error');
+          return;
+        }
+        const email = document.getElementById('emailInput').value.trim();
+        const password = document.getElementById('passwordInput').value;
+        const gamerTag = document.getElementById('gamerTagInput').value.trim() || email.split('@')[0];
+        if (!email) return;
+
+        const submitBtn = document.getElementById('submitBtn');
+        submitBtn.disabled = true;
+        try {
+          if (currentMode === 'signin') {
+            setStatus('Signing you in...', 'loading');
+            const { data, error } = await ptClient.auth.signInWithPassword({ email, password });
+            if (error) {
+              setStatus(error.message.includes('Invalid login credentials')
+                ? 'Invalid email or password. Need an account? Switch to <strong>Create Account</strong> above.'
+                : formatError(error, 'Sign in failed.'), 'error');
+              return;
+            }
+            if (data && data.session) {
+              hideStatus();
+              await renderSignedIn(data.session, true);
+              if (!isDesktopFlow) {
+                setStatus('<strong>Signed in!</strong> Redirecting you back to the homepage...', 'success');
+                window.setTimeout(function () { window.location.href = 'index.html'; }, 1200);
+              }
+            }
+          } else if (currentMode === 'signup') {
+            setStatus('Creating your Planet Cloud account...', 'loading');
+            const { data, error } = await ptClient.auth.signUp({
+              email,
+              password,
+              options: { data: { full_name: gamerTag, gamer_tag: gamerTag } }
+            });
+            if (error) {
+              if (error.message.toLowerCase().includes('already registered')) {
+                switchMode('signin');
+                setStatus('This email is already registered — switched to Sign In. Enter your password above.', 'loading');
+                return;
+              }
+              setStatus(formatError(error, 'Sign up failed.'), 'error');
+              return;
+            }
+            if (data && data.session) {
+              hideStatus();
+              await renderSignedIn(data.session, true);
+              if (!isDesktopFlow) {
+                setStatus('<strong>Account created!</strong> Redirecting to homepage...', 'success');
+                window.setTimeout(function () { window.location.href = 'index.html'; }, 1200);
+              }
+            } else {
+              setStatus('Verification email sent to <strong>' + escapeHtml(email) + '</strong>. Click the link in your inbox to activate your account.', 'success');
+            }
+          } else {
+            if (isDesktopFlow && !callbackPortValid) {
+              setStatus('Invalid desktop callback port. Please restart Sign In from Planet Tweaks.', 'error');
+              return;
+            }
+            setStatus('Sending 1-click magic link...', 'loading');
+            const qs = isDesktopFlow
+              ? `?port=${EXPECTED_CALLBACK_PORT}` + (oauthState ? `&state=${encodeURIComponent(oauthState)}` : '')
+              : '';
+            const redirectUrl = window.location.origin + window.location.pathname + qs;
+            const { error } = await ptClient.auth.signInWithOtp({
+              email,
+              options: { emailRedirectTo: redirectUrl }
+            });
+            if (error) {
+              setStatus(formatError(error, 'Could not send magic link.'), 'error');
+              return;
+            }
+            setStatus('Magic link sent to <strong>' + escapeHtml(email) + '</strong>. Check your inbox to sign in instantly.', 'success');
+          }
+        } catch (err) {
+          setStatus(formatError(err, 'Unexpected authentication error.'), 'error');
+        } finally {
+          submitBtn.disabled = false;
+        }
+      });
+
+      document.getElementById('googleBtn').addEventListener('click', async function () {
+        if (isDesktopFlow && !callbackPortValid) {
+          setStatus('Invalid desktop sign-in callback. Please restart Sign In from Planet Tweaks.', 'error');
+          return;
+        }
+        if (!ptClient) {
+          setStatus('Cloud authentication SDK failed to load. Check your connection and reload.', 'error');
+          return;
+        }
+        setStatus('Redirecting to Google...', 'loading');
+        try {
+          const qs = isDesktopFlow
+            ? `?port=${EXPECTED_CALLBACK_PORT}` + (oauthState ? `&state=${encodeURIComponent(oauthState)}` : '')
+            : '';
+          const redirectTo = window.location.origin + window.location.pathname + qs;
+          const { error } = await ptClient.auth.signInWithOAuth({
+            provider: 'google',
+            options: {
+              redirectTo: redirectTo,
+              queryParams: { prompt: 'select_account' }
+            }
+          });
+          if (error) {
+            setStatus(formatError(error, 'Google sign-in failed.'), 'error');
+          }
+        } catch (err) {
+          setStatus(formatError(err, 'Google sign-in was cancelled or blocked.'), 'error');
+        }
+      });
+
+      document.getElementById('syncDesktopBtn').addEventListener('click', async function () {
+        if (currentSession) await handoffToDesktop(currentSession);
+      });
+
+      document.getElementById('signOutBtn').addEventListener('click', async function () {
+        if (!ptClient) return;
+        setStatus('Signing out...', 'loading');
+        try {
+          await ptClient.auth.signOut();
+          clearDesktopFlowSessionStorage();
+          renderSignedOut();
+          setStatus('Signed out cleanly.', 'success');
+        } catch (err) {
+          setStatus(formatError(err, 'Sign out failed.'), 'error');
+        }
+      });
+
+      async function bootAuth() {
+        if (!ptClient) return;
+        ptClient.auth.onAuthStateChange(function (event, session) {
+          if (event === 'SIGNED_OUT') {
+            renderSignedOut();
+          } else if (session && session.user && (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED')) {
+            renderSignedIn(session, isDesktopFlow && !desktopSynced);
+          }
+        });
+
+        try {
+          const { data: { session } } = await ptClient.auth.getSession();
+          if (session && session.user) {
+            await renderSignedIn(session, isDesktopFlow);
+          }
+        } catch (err) {
+          console.warn('Auth bootstrap check failed:', err);
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', bootAuth);
+    })();
+  </script>
 </body>
 </html>

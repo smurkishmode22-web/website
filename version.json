@@ -1,11 +1,10 @@
 {
-  "version": "3.5.10",
-  "title": "Planet Tweaks v3.5.10 - Public Edition Streamline & Required Auto-Update",
+  "version": "3.5.11",
+  "title": "Planet Tweaks v3.5.11",
   "releaseDate": "2026-12-01",
-  "releaseNotes": "Planet Tweaks v3.5.10 (2026-12-01): (1) Streamlined Public Edition: Removed the cosmetic Spec Switcher tool from the Public edition and website so Public exclusively reports real Windows Registry & WMI hardware descriptors directly. Legacy saved layouts automatically retire the tab with zero broken navigation. (2) Required Update Guard: Added mandatory update banner enforcement for critical hotfixes while preserving all v3.5.9 Win11 0.500ms timer opt-out, Schema v2 event-driven single-hook C++20 KeyEngine, DirectComposition GPU Crosshair, Calibrated Planet Input Studio, and Verified App Debloat capabilities.",
-  "downloadUrl": "https://www.planettweaks.website/downloads/PlanetTweaks_Setup_v3.5.10_Latest.exe",
+  "releaseNotes": "v3.5.11 Reliability & Competitive Expansion: Fixed single-owner native KeyEngine keyboard recording across all macro, panic-key, and remapper record buttons; raised MouseDataQueueSize safety floor to >= 50 (removed unsafe 8-packet tweak); made Crosshair Studio MPO diagnostics AMD-aware; added 148 verified safe reversible tweaks (490 total) and expanded every Pro Pack to 75-150 Keep-tier tweaks; added First-Install & Settings Peripheral Onboarding Tutorial (Mouse Hz + Keyboard Switch Type); added priority-only Auto Game-Launch Background Bloat Pauser in Esports & Media Hub; added 26th read-only Planet AI run_full_diagnose tool; remodeled planettweaks.website login & live signed-in account state.",
+  "downloadUrl": "https://www.planettweaks.website/downloads/PlanetTweaks_Setup_v3.5.11_Latest.exe",
   "mandatory": true,
-  "sizeBytes": 54537645,
-  "sizeMb": "52.0 MB",
-  "sha256": "5BCF7B953F78B74BBD4F285531701C1E263869C42B89E6CE8FC630CEB3D7D72E"
+  "installerSizeMb": "52.0 MB",
+  "sha256": "F579460C529495981D8EF8006DC6E5A09C90C388D2D3B2DB59C612E36D9012A4"
 }
