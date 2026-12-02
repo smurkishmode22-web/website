@@ -1,8 +1,8 @@
 'use strict';
 
 (function () {
-  const DEFAULT_VERSION = '3.5.11';
-  const DEFAULT_DOWNLOAD_PATH = 'downloads/PlanetTweaks_Setup_v3.5.11_Latest.exe';
+  const DEFAULT_VERSION = '3.6.2';
+  const DEFAULT_DOWNLOAD_PATH = 'downloads/PlanetTweaks_Setup_v3.6.2_Latest.exe';
   let currentSha256 = '';
   let currentDownloadHref = DEFAULT_DOWNLOAD_PATH;
 
@@ -22,9 +22,10 @@
       document.querySelectorAll('[data-version-badge]').forEach(function (el) {
         el.textContent = 'v' + ver;
       });
-      if (typeof data.sizeMb === 'string' && data.sizeMb.trim()) {
+      const sizeStr = data.installerSizeMb || data.sizeMb;
+      if (typeof sizeStr === 'string' && sizeStr.trim()) {
         document.querySelectorAll('[data-size-text]').forEach(function (el) {
-          el.textContent = data.sizeMb.trim();
+          el.textContent = sizeStr.trim();
         });
       }
       document.querySelectorAll('[data-download-trigger], #modalDirectDownloadBtn').forEach(function (el) {
@@ -41,7 +42,7 @@
         shaBox.textContent = 'SHA-256: ' + currentSha256;
       }
     } catch (_) {
-      // Keep clean static v3.5.11 defaults if offline
+      // Keep clean static v3.6.2 defaults if offline
     }
   }
 
@@ -168,7 +169,7 @@
       }
       if (checked.sched) {
         active++;
-        lines.push({ ln: 'OS ', key: 'Core Esports OS Scheduling -> ', next: 'Win32PrioritySeparation=0x26, SystemResponsiveness=0', prev: 'Exact 4-value HKLM snapshot restore', changed: true });
+        lines.push({ ln: 'OS ', key: 'Core Esports OS Scheduling -> ', next: 'Win32PrioritySeparation=0x26, SystemResponsiveness=0, NetworkThrottlingIndex=0xFFFFFFFF', prev: 'Exact 3-value HKLM snapshot restore', changed: true });
       }
       if (checked.repeat) {
         active++;

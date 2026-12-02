@@ -1,10 +1,10 @@
 {
-  "version": "3.5.11",
-  "title": "Planet Tweaks v3.5.11",
-  "releaseDate": "2026-12-01",
-  "releaseNotes": "v3.5.11 Reliability & Competitive Expansion: Fixed single-owner native KeyEngine keyboard recording across all macro, panic-key, and remapper record buttons; raised MouseDataQueueSize safety floor to >= 50 (removed unsafe 8-packet tweak); made Crosshair Studio MPO diagnostics AMD-aware; added 148 verified safe reversible tweaks (490 total) and expanded every Pro Pack to 75-150 Keep-tier tweaks; added First-Install & Settings Peripheral Onboarding Tutorial (Mouse Hz + Keyboard Switch Type); added priority-only Auto Game-Launch Background Bloat Pauser in Esports & Media Hub; added 26th read-only Planet AI run_full_diagnose tool; remodeled planettweaks.website login & live signed-in account state.",
-  "downloadUrl": "https://www.planettweaks.website/downloads/PlanetTweaks_Setup_v3.5.11_Latest.exe",
+  "version": "3.6.2",
+  "title": "Planet Tweaks v3.6.2",
+  "releaseDate": "2026-12-02",
+  "releaseNotes": "v3.6.2 FULL SWEEP Cleanup & Reliability: Removed duplicate competing toggles from the Input Studio Hub and consolidated Low-Latency Boost ownership so Dashboard ChronoBlock (0.500ms Timer) and Low Latency Tweaks (USB Selective Suspend) never fight Input Studio snapshots; decoupled MMCSS Games Priority=6 from Input Studio Core Esports OS Scheduling (now strictly 3-key with key-based snapshot matching that cleanly restores legacy 4-key snapshots on Undo); deduplicated 5 overlapping powercfg/scheduled-task catalog entries (485 unique verified tweaks), removed permanent ACL/owner takeover from Xbox Presence Writer, and upgraded Sleep/Disk/PCIe ASPM/Wi-Fi Power Saving, Hibernation, Memory Page Combining & CEIP/Disk Diagnostic tasks to verified readback fail-closed snapshot Undo with cross-scheme protection; split PS5 and Xbox controller Static Mode toggles independently; added externally-modified priority reporting in Game Bloat Pauser, explicit chrome hit-testing on the Hardware Detail overlay close button, and fixed website installer-size hydration.",
+  "downloadUrl": "https://www.planettweaks.website/downloads/PlanetTweaks_Setup_v3.6.2_Latest.exe",
   "mandatory": true,
-  "installerSizeMb": "52.0 MB",
-  "sha256": "F579460C529495981D8EF8006DC6E5A09C90C388D2D3B2DB59C612E36D9012A4"
+  "installerSizeMb": "52.1 MB",
+  "sha256": "A9CE66B063BDCB4C2AFF545B4BFA37A560AC63773CF361A1147DC037CC46AB84"
 }
