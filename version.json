@@ -1,11 +1,11 @@
 {
-  "version": "3.5.9",
-  "title": "Planet Tweaks v3.5.9 - Win11 0.500ms Timer Fix, Schema v2 Event-Driven Single-Hook KeyEngine, DirectComposition Crosshair & Verified App Debloat",
-  "releaseDate": "2026-11-30",
-  "releaseNotes": "Planet Tweaks v3.5.9 (2026-11-30): (1) Windows 11 0.500ms Timer Fix & Single Keyboard Hook Owner: Added Win32 SetProcessInformation(PROCESS_POWER_THROTTLING_IGNORE_TIMER_RESOLUTION=0) before NtSetTimerResolution with honest foreground vs background opt-out reporting. Upgraded native C++20 KeyEngine to Schema v2 with event-driven ring wakeup (<0.05ms), single-consumer strictly ordered FIFO event dispatch, native macro suppression mask, PowerToys-exact DUMMY_KEY down/up suppression, and single-hook ownership so managed C# and native C++ never double-hook your keyboard while Instant Build respects logical remaps. (2) DirectComposition GPU Crosshair & MPO Diagnostics: Replaced legacy GDI SetWindowRgn crosshair masking with a WS_EX_NOREDIRECTIONBITMAP DirectComposition hardware surface with verified EndDraw HRESULT and explicit legacy-HWND recreation fallback, plus responsive Crosshair Studio preview and honest Windows MPO status/opt-in recovery. (3) Calibrated 87-Key + 5-Mouse Input Studio & Unified Responsiveness Slider: Pixel-calibrated all 87 TKL keycaps and 5 interactive mouse zones, replaced misleading key-event Hz labels with honest millisecond gap readouts, enlarged the Master power switch, split Settings cleanly per device mode, removed Xbox Game DVR from Input Studio, preserved zero-wait opt-in FilterKeys (Flags=27, Wait=0ms), and added a unified 0-3 Responsiveness Profile slider with per-component truthful reporting, snapshot-before-mutate transactional rollback, and exact captured repeat/registry Undo. (4) Verified App Debloat Suite & UI Polish: Rebuilt Edge (v141-158+), Chrome, Brave, Discord (JSON-parsed), separate Discord Application DSCP 46 QoS (Discord.exe TCP/UDP with existing-policy checks), Spotify (Desktop + Microsoft Store UWP), Razer, Logitech, and explicit current-user-only verified AppX removal with exact 6-type rollback snapshots, backup retention on partial Undo, and zero forced browser killing. Expanded Planet AI to full edge-to-edge width with instant post-layout sizing and fixed 1-click taskbar/tray restore.",
-  "downloadUrl": "https://www.planettweaks.website/downloads/PlanetTweaks_Setup_v3.5.9_Latest.exe",
-  "mandatory": false,
-  "sizeBytes": 54535834,
+  "version": "3.5.10",
+  "title": "Planet Tweaks v3.5.10 - Public Edition Streamline & Required Auto-Update",
+  "releaseDate": "2026-12-01",
+  "releaseNotes": "Planet Tweaks v3.5.10 (2026-12-01): (1) Streamlined Public Edition: Removed the cosmetic Spec Switcher tool from the Public edition and website so Public exclusively reports real Windows Registry & WMI hardware descriptors directly. Legacy saved layouts automatically retire the tab with zero broken navigation. (2) Required Update Guard: Added mandatory update banner enforcement for critical hotfixes while preserving all v3.5.9 Win11 0.500ms timer opt-out, Schema v2 event-driven single-hook C++20 KeyEngine, DirectComposition GPU Crosshair, Calibrated Planet Input Studio, and Verified App Debloat capabilities.",
+  "downloadUrl": "https://www.planettweaks.website/downloads/PlanetTweaks_Setup_v3.5.10_Latest.exe",
+  "mandatory": true,
+  "sizeBytes": 54537645,
   "sizeMb": "52.0 MB",
-  "sha256": "24B27ABC474BDDE7AAE0A4FC090A9C032FB6CF017A7D29F884E0BD0208187E74"
+  "sha256": "5BCF7B953F78B74BBD4F285531701C1E263869C42B89E6CE8FC630CEB3D7D72E"
 }
