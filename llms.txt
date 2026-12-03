@@ -1,14 +1,14 @@
-# Planet Tweaks v3.6.2
+# Planet Tweaks v3.6.3
 
 > Official Windows 10/11 desktop performance, photorealistic input studio, controller diagnostics, clip compression, verified app debloat, and AI PC management utility.
 > Website: https://www.planettweaks.website
-> Download: https://www.planettweaks.website/downloads/PlanetTweaks_Setup_v3.6.2_Latest.exe
+> Download: https://www.planettweaks.website/downloads/PlanetTweaks_Setup_v3.6.3_Latest.exe
 > Version Manifest: https://www.planettweaks.website/version.json
 
 ## Overview
 Planet Tweaks is a free, lightweight Windows 10/11 (64-bit) desktop platform (~52 MB installer) engineered around one principle: measure what Windows actually reports, change only what can be verified, and restore exactly what was there before.
 
-## Core Capabilities in v3.6.2
+## Core Capabilities in v3.6.3
 - **Win11 Background-Safe 0.500ms Timer & Schema v2 Single-Hook KeyEngine**: Opts out of Windows 11 occluded timer throttling (`SetProcessInformation` `PROCESS_POWER_THROTTLING_IGNORE_TIMER_RESOLUTION=0`) before requesting `0.500ms` via `NtSetTimerResolution` with separate foreground vs background status reporting. Upgrades the native C++20 KeyEngine (`PlanetTweaks.KeyEngine.exe`) to Schema v2 (`12944` bytes) with Win32 auto-reset event ring wakeups (`<0.05ms`), single-consumer strictly ordered FIFO event dispatch, single keyboard hook ownership (zero dual managed+native keyboard hooks), PowerToys-exact `DUMMY_KEY` down+up suppression, and logical remapped key routing for Instant Build.
 - **DirectComposition GPU Crosshair & Vendor-Aware MPO Diagnostics**: Renders reticles through a pure COM DirectComposition surface (`WS_EX_NOREDIRECTIONBITMAP`, `DXGI_ALPHA_MODE_PREMULTIPLIED`) with explicit runtime HWND recreation fallback to GDI if composition fails, responsive Crosshair Studio preview, and vendor-aware Windows MPO (`OverlayTestMode`) diagnostics with explicit opt-in reversible recovery.
 - **Unified Photorealistic Planet Input Studio (Single-Owner Controls)**: Pixel-calibrated 87-key TKL keyboard + 5 clickable/hoverable mouse zones (`LMB`, `RMB`, `MMB`, `X2`, `X1`), honest millisecond key-event gap readouts (never fake hardware polling Hz), floating PS5 DualSense & Xbox Series X|S labs with independent PS5/Xbox Static Mode toggles, 9-color frosted RGB dock, read-only Hub pipeline telemetry linking cleanly to Dashboard ChronoBlock & Low Latency Tweaks, and a 0-3 Responsiveness Profile slider owning Windows Native Repeat, USB/HID Device Power Saving, safe 3-Key Core Esports OS Scheduling (`Win32PrioritySeparation=0x26`, `SystemResponsiveness=0`, `NetworkThrottlingIndex=0xFFFFFFFF` — zero silent `MMCSS Games Priority` mutation), and strictly opt-in zero-wait FilterKeys Repeat Pro (`Flags=27, Wait=0ms, Bounce=0ms`).

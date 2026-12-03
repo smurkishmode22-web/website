@@ -1,8 +1,8 @@
 'use strict';
 
 (function () {
-  const DEFAULT_VERSION = '3.6.2';
-  const DEFAULT_DOWNLOAD_PATH = 'downloads/PlanetTweaks_Setup_v3.6.2_Latest.exe';
+  const DEFAULT_VERSION = '3.6.3';
+  const DEFAULT_DOWNLOAD_PATH = 'downloads/PlanetTweaks_Setup_v3.6.3_Latest.exe';
   let currentSha256 = '';
   let currentDownloadHref = DEFAULT_DOWNLOAD_PATH;
 
@@ -42,7 +42,7 @@
         shaBox.textContent = 'SHA-256: ' + currentSha256;
       }
     } catch (_) {
-      // Keep clean static v3.6.2 defaults if offline
+      // Keep clean static v3.6.3 defaults if offline
     }
   }
 

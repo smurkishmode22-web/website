@@ -1,10 +1,10 @@
 {
-  "version": "3.6.2",
-  "title": "Planet Tweaks v3.6.2",
-  "releaseDate": "2026-12-02",
-  "releaseNotes": "v3.6.2 FULL SWEEP Cleanup & Reliability: Removed duplicate competing toggles from the Input Studio Hub and consolidated Low-Latency Boost ownership so Dashboard ChronoBlock (0.500ms Timer) and Low Latency Tweaks (USB Selective Suspend) never fight Input Studio snapshots; decoupled MMCSS Games Priority=6 from Input Studio Core Esports OS Scheduling (now strictly 3-key with key-based snapshot matching that cleanly restores legacy 4-key snapshots on Undo); deduplicated 5 overlapping powercfg/scheduled-task catalog entries (485 unique verified tweaks), removed permanent ACL/owner takeover from Xbox Presence Writer, and upgraded Sleep/Disk/PCIe ASPM/Wi-Fi Power Saving, Hibernation, Memory Page Combining & CEIP/Disk Diagnostic tasks to verified readback fail-closed snapshot Undo with cross-scheme protection; split PS5 and Xbox controller Static Mode toggles independently; added externally-modified priority reporting in Game Bloat Pauser, explicit chrome hit-testing on the Hardware Detail overlay close button, and fixed website installer-size hydration.",
-  "downloadUrl": "https://www.planettweaks.website/downloads/PlanetTweaks_Setup_v3.6.2_Latest.exe",
+  "version": "3.6.3",
+  "title": "Planet Tweaks v3.6.3",
+  "releaseDate": "2026-12-03",
   "mandatory": true,
+  "downloadUrl": "https://www.planettweaks.website/downloads/PlanetTweaks_Setup_v3.6.3_Latest.exe",
   "installerSizeMb": "52.1 MB",
-  "sha256": "A9CE66B063BDCB4C2AFF545B4BFA37A560AC63773CF361A1147DC037CC46AB84"
+  "sha256": "619e2b08bd00aba0c3a53767d877d83c79d0df24c1691f16049f21fb1aee5958",
+  "releaseNotes": "v3.6.3 Master Release: Pure native C++20 Zero-GC Macro Engine v3 with fail-closed worker startup and verified SHM-safe shutdown (rebuilt pass-through Drag Edit defaulting to ], continuous-roll Instant Build with min Place hold so Cones do not drop, pure Reset-key Edit Reset Macro, alternating Double Edit, calibrated on-time Infinite Fast Edit Turbo, pass-through Sprint Edit, frame-safe Fast Pickup / Shotgun Prefire / Zenn Mantle) + Global Pause All Macros Hotkey; Brand-new Controller Macros Tab (Xbox XInput + PS5 DualSense & PS4 DualShock 4 USB/Bluetooth with 32-byte Raw HID fix, single-source deduplication, 1-click Press Any Controller Button live binder, Controller Drag Edit, Double Edit, Infinite Edit, Edit Reset, Fast Pickup & Custom Loop); Strict UI render-session ownership eliminating tab bleed-through + visible SearchBox CaretBrush; Live Auto-Scanning AppX & Desktop Program Debloat (scan-only on open, conservative OS/driver/anti-cheat/StarDesk Protection Shield heuristic, per-item confirmation); Zachy's Competitive Baseline Pro Pack & Health Center FPS-Drop Diagnostic & Recovery Scanner (read-only BCD audit, transactional snapshot-backed registry fixes, and readback-verified CPU power Undo)."
 }
