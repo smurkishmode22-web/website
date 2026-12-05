@@ -1,10 +1,10 @@
 {
-  "version": "3.6.3",
-  "title": "Planet Tweaks v3.6.3",
-  "releaseDate": "2026-12-03",
+  "version": "3.6.4",
+  "title": "Planet Tweaks v3.6.4",
+  "releaseDate": "2026-12-04",
   "mandatory": true,
-  "downloadUrl": "https://www.planettweaks.website/downloads/PlanetTweaks_Setup_v3.6.3_Latest.exe",
-  "installerSizeMb": "52.1 MB",
-  "sha256": "619e2b08bd00aba0c3a53767d877d83c79d0df24c1691f16049f21fb1aee5958",
-  "releaseNotes": "v3.6.3 Master Release: Pure native C++20 Zero-GC Macro Engine v3 with fail-closed worker startup and verified SHM-safe shutdown (rebuilt pass-through Drag Edit defaulting to ], continuous-roll Instant Build with min Place hold so Cones do not drop, pure Reset-key Edit Reset Macro, alternating Double Edit, calibrated on-time Infinite Fast Edit Turbo, pass-through Sprint Edit, frame-safe Fast Pickup / Shotgun Prefire / Zenn Mantle) + Global Pause All Macros Hotkey; Brand-new Controller Macros Tab (Xbox XInput + PS5 DualSense & PS4 DualShock 4 USB/Bluetooth with 32-byte Raw HID fix, single-source deduplication, 1-click Press Any Controller Button live binder, Controller Drag Edit, Double Edit, Infinite Edit, Edit Reset, Fast Pickup & Custom Loop); Strict UI render-session ownership eliminating tab bleed-through + visible SearchBox CaretBrush; Live Auto-Scanning AppX & Desktop Program Debloat (scan-only on open, conservative OS/driver/anti-cheat/StarDesk Protection Shield heuristic, per-item confirmation); Zachy's Competitive Baseline Pro Pack & Health Center FPS-Drop Diagnostic & Recovery Scanner (read-only BCD audit, transactional snapshot-backed registry fixes, and readback-verified CPU power Undo)."
+  "downloadUrl": "https://www.planettweaks.website/downloads/PlanetTweaks_Setup_v3.6.4_Latest.exe",
+  "installerSizeMb": "52.2 MB",
+  "sha256": "9d201689f9634e4185e701d75552fba2a61a19542d9b5c4d201db3338dd9161a",
+  "releaseNotes": "v3.6.4 Master Release: Pure Native C++20 Zero-GC Macro Engine v4 (Schema v4, 24,376B, formally data-race-free wait-free triple-buffer config sync, failure-aware key-up ownership + bounded retry queue, conditional WH_MOUSE_LL for side mouse buttons, 1ms minimum Fast Pickup with zero hidden floor/jitter, 240 FPS 6ms Drag Edit with 0ms instant release & side mouse support, hold-only Infinite Fast Edit, Custom Action Loop, Shotgun Prefire, Zenn Mantle, AULA-style declarative Custom Sequence macros up to 32 steps with 1-click JSON Export/Import, and Per-Key Custom Timing 0-100ms); Sleek Bento Macros UI Redesign & PerMonitorV2 DPI Crispness (Auto hinting, zero blurry 100% scaling); Bluetooth PS4 DualShock 4 547-Byte Raw HID Fix + Safe Controller Low-Latency Optimizer Hub (Observed Input Report Rate Hz gauge, strictly read-only xHCI MSI-X audit, positively verified per-device opt-in atomic-snapshot USB/HID/BT power controls with transactional verified Apply rollback & readback-verified fail-closed Undo, neutral read-only virtual controller topology); Honest Applied Tweaks Persistent Counter + Verified Partial-Cleanup Clear Temp Files."
 }
