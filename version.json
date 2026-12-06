@@ -1,10 +1,10 @@
 {
-  "version": "3.6.4",
-  "title": "Planet Tweaks v3.6.4",
-  "releaseDate": "2026-12-04",
+  "version": "3.6.5",
+  "title": "Planet Tweaks v3.6.5",
+  "releaseDate": "2026-12-06",
   "mandatory": true,
-  "downloadUrl": "https://www.planettweaks.website/downloads/PlanetTweaks_Setup_v3.6.4_Latest.exe",
+  "downloadUrl": "https://www.planettweaks.website/downloads/PlanetTweaks_Setup_v3.6.5_Latest.exe",
   "installerSizeMb": "52.2 MB",
-  "sha256": "9d201689f9634e4185e701d75552fba2a61a19542d9b5c4d201db3338dd9161a",
-  "releaseNotes": "v3.6.4 Master Release: Pure Native C++20 Zero-GC Macro Engine v4 (Schema v4, 24,376B, formally data-race-free wait-free triple-buffer config sync, failure-aware key-up ownership + bounded retry queue, conditional WH_MOUSE_LL for side mouse buttons, 1ms minimum Fast Pickup with zero hidden floor/jitter, 240 FPS 6ms Drag Edit with 0ms instant release & side mouse support, hold-only Infinite Fast Edit, Custom Action Loop, Shotgun Prefire, Zenn Mantle, AULA-style declarative Custom Sequence macros up to 32 steps with 1-click JSON Export/Import, and Per-Key Custom Timing 0-100ms); Sleek Bento Macros UI Redesign & PerMonitorV2 DPI Crispness (Auto hinting, zero blurry 100% scaling); Bluetooth PS4 DualShock 4 547-Byte Raw HID Fix + Safe Controller Low-Latency Optimizer Hub (Observed Input Report Rate Hz gauge, strictly read-only xHCI MSI-X audit, positively verified per-device opt-in atomic-snapshot USB/HID/BT power controls with transactional verified Apply rollback & readback-verified fail-closed Undo, neutral read-only virtual controller topology); Honest Applied Tweaks Persistent Counter + Verified Partial-Cleanup Clear Temp Files."
+  "sha256": "C58AF59C7723DBF3389C35A2C4BD25DA421CFC4265FD7A438B455E20E1E542D3",
+  "releaseNotes": "v3.6.5 Master Release: Native C++20 Macro Engine Fixes & Persistent Exhausted Key-Up Recovery (fixed 1-button pass-through Fortnite Drag Edit OS auto-repeat spam, exact 2-cycle release-latched Double Edit, true 1 ms configured target minimum on Double Edit / Infinite Edit / all Controller macros, 28/28 native C++20 self-tests pass); Universal Controller HID Engine (official Windows hid.dll Preparsed Data descriptor decoder + validated IG_ XInput endpoint separation + Usage 0x08 support so Razer PS5/PC, DualSense/Edge, DualShock 4, SCUF, Victrix, Nacon, Hori, Switch Pro, 8BitDo, GameSir, Xbox & Generic HID controllers — wired, 2.4 GHz dongle & Bluetooth, including digital hair-trigger stops — work out of the box with per-device disconnect isolation & adaptive QPC timing); Remodeled Themes & Aesthetics Visual Studio Gallery (kept Deep Solix Blue, Mocha Brown & Obsidian Phantom + 11 new cohesive esports Dark, Bright & Dark×Bright Split themes with miniature live app-window preview cards, filter pills, explicit retired-theme migration & permanent archive); Fast Themed Startup Splash UI (concurrent KeyEngine/remaps/macros initialization with real progress milestones and headless CLI bypass)."
 }

@@ -1,8 +1,8 @@
 'use strict';
 
 (function () {
-  const DEFAULT_VERSION = '3.6.4';
-  const DEFAULT_DOWNLOAD_PATH = 'downloads/PlanetTweaks_Setup_v3.6.4_Latest.exe';
+  const DEFAULT_VERSION = '3.6.5';
+  const DEFAULT_DOWNLOAD_PATH = 'downloads/PlanetTweaks_Setup_v3.6.5_Latest.exe';
   let currentSha256 = '';
   let currentDownloadHref = DEFAULT_DOWNLOAD_PATH;
 
@@ -42,7 +42,7 @@
         shaBox.textContent = 'SHA-256: ' + currentSha256;
       }
     } catch (_) {
-      // Keep clean static v3.6.4 defaults if offline
+      // Keep clean static v3.6.5 defaults if offline
     }
   }
 
@@ -151,13 +151,13 @@
       });
 
       const lines = [
-        { ln: '01', sec: '[Planet Input Studio · User-Mode Stack (Zero Unsigned Kernel Drivers)]' }
+        { ln: '01', sec: '[Browser Preview Only — Planet Tweaks Desktop App Stack (No Web PC Changes)]' }
       ];
       let active = 0;
 
       if (checked.engine) {
         active++;
-        lines.push({ ln: 'C++', key: 'KeyEngine.exe (Schema v2) -> ', next: 'Single-Hook Owner + Event-Driven Ring (<0.05ms)', prev: 'Off (stock keyboard)', changed: true });
+        lines.push({ ln: 'C++', key: 'KeyEngine.exe (Schema v4) -> ', next: 'Single-Hook Native C++20 Engine + 11 Macros + Universal HID Controllers', prev: 'Off (stock keyboard/controller)', changed: true });
       }
       if (checked.timer) {
         active++;
@@ -182,15 +182,15 @@
 
       if (countEl) {
         countEl.textContent = active === 0
-          ? '0 controls selected (100% stock)'
-          : active + ' active control' + (active === 1 ? '' : 's') + ' (reversible)';
+          ? '0 preview items selected'
+          : active + ' preview item' + (active === 1 ? '' : 's') + ' (browser preview only)';
       }
 
       output.innerHTML = '';
       if (active === 0) {
         const empty = document.createElement('div');
         empty.className = 'diff-line';
-        empty.textContent = 'Toggle one or more verified low-latency controls on the left to inspect its exact OS target.';
+        empty.textContent = 'Toggle one or more preview items on the left to inspect its exact desktop app OS target (does not modify your PC).';
         output.appendChild(empty);
         return;
       }
