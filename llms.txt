@@ -1,14 +1,15 @@
-# Planet Tweaks v3.6.5
+# Planet Tweaks v3.6.6
 
 > Official Windows 10/11 desktop performance, photorealistic input studio, universal controller macros, clip compression, verified app debloat, and AI PC management utility.
 > Website: https://www.planettweaks.website
-> Download: https://www.planettweaks.website/downloads/PlanetTweaks_Setup_v3.6.5_Latest.exe
+> Download: https://www.planettweaks.website/downloads/PlanetTweaks_Setup_v3.6.6_Latest.exe
 > Version Manifest: https://www.planettweaks.website/version.json
 
 ## Overview
 Planet Tweaks is a free, lightweight Windows 10/11 (64-bit) desktop platform (~52 MB installer) engineered around one principle: measure what Windows actually reports, change only what can be verified, and restore exactly what was there before.
 
-## Core Capabilities in v3.6.5
+## Core Capabilities in v3.6.6
+- **Flagship Titanium-Obsidian Branding & Luxury AAA Animated Startup Splash (~6.8s)**: Synchronized high-resolution 512x512 PNG & 6-size ICO flagship emblem across Desktop, Taskbar, Tray, Installer, Discord RPC, and web; smooth 596x356 themed cold-start launcher with live subsystem checkmarks and REMAPS & MACROS LIVE indicator while KeyEngine, remaps, and macros boot immediately in parallel in the first ~0.5s (headless CLI flags stay 100% non-UI).
 - **Universal Controller Engine (USB, 2.4 GHz Dongle & Bluetooth) & Fast Macros**: Official Windows `hid.dll` Preparsed Data descriptor decoding + validated `IG_` XInput endpoint separation + Usage 0x08 support so virtually ANY controller (Razer PS5/PC, DualSense/Edge, DualShock 4, SCUF, Victrix, Nacon, Hori, PowerA, Switch Pro, 8BitDo, GameSir, Xbox & Generic HID — including digital mouse-click hair-trigger stops!) works cleanly with per-device disconnect isolation, exact 2-cycle release-latched Double Edit, 1 ms target Infinite Edit, and failure-aware key-up retry recovery.
 - **Pure Native C++20 Zero-GC Macro Engine v4 (Schema v4, 24,376 bytes)**: Fixed 1-button pass-through Fortnite Drag Edit OS auto-repeat suppression, exact 2-cycle release-latched Double Edit, 1 ms target Infinite Fast Edit & Fast Pickup, persistent bounded-backoff recovery for exhausted synthetic key-ups, AULA-style declarative Custom Sequence macros (up to 32 steps, Hold/Play Once/Toggle, 1-click JSON Share/Import), and Per-Key Custom Timing (0–100 ms Press Delay, Min Hold, Debounce & Repeat).
 - **Remodeled Themes & Aesthetics Visual Studio & Fast Startup Splash**: Curated 14-theme catalog keeping Deep Solix Blue, Mocha Brown & Obsidian Phantom plus 11 new cohesive esports Dark, Bright & Dark×Bright Split themes with miniature live app-window preview cards, filter pills, explicit retired-theme migration, and a fast themed cold-start Splash screen while remaps, KeyEngine, and macros initialize concurrently.

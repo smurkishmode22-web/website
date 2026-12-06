@@ -1,10 +1,10 @@
 {
-  "version": "3.6.5",
-  "title": "Planet Tweaks v3.6.5",
+  "version": "3.6.6",
+  "title": "Planet Tweaks v3.6.6",
   "releaseDate": "2026-12-06",
   "mandatory": true,
-  "downloadUrl": "https://www.planettweaks.website/downloads/PlanetTweaks_Setup_v3.6.5_Latest.exe",
-  "installerSizeMb": "52.2 MB",
-  "sha256": "C58AF59C7723DBF3389C35A2C4BD25DA421CFC4265FD7A438B455E20E1E542D3",
-  "releaseNotes": "v3.6.5 Master Release: Native C++20 Macro Engine Fixes & Persistent Exhausted Key-Up Recovery (fixed 1-button pass-through Fortnite Drag Edit OS auto-repeat spam, exact 2-cycle release-latched Double Edit, true 1 ms configured target minimum on Double Edit / Infinite Edit / all Controller macros, 28/28 native C++20 self-tests pass); Universal Controller HID Engine (official Windows hid.dll Preparsed Data descriptor decoder + validated IG_ XInput endpoint separation + Usage 0x08 support so Razer PS5/PC, DualSense/Edge, DualShock 4, SCUF, Victrix, Nacon, Hori, Switch Pro, 8BitDo, GameSir, Xbox & Generic HID controllers — wired, 2.4 GHz dongle & Bluetooth, including digital hair-trigger stops — work out of the box with per-device disconnect isolation & adaptive QPC timing); Remodeled Themes & Aesthetics Visual Studio Gallery (kept Deep Solix Blue, Mocha Brown & Obsidian Phantom + 11 new cohesive esports Dark, Bright & Dark×Bright Split themes with miniature live app-window preview cards, filter pills, explicit retired-theme migration & permanent archive); Fast Themed Startup Splash UI (concurrent KeyEngine/remaps/macros initialization with real progress milestones and headless CLI bypass)."
+  "downloadUrl": "https://www.planettweaks.website/downloads/PlanetTweaks_Setup_v3.6.6_Latest.exe",
+  "installerSizeMb": "52.9 MB",
+  "sha256": "E73FB741815888402097287D0D886F48779DA283B6D360934BA8653FFA1F530B",
+  "releaseNotes": "v3.6.6 Flagship Branding & AAA Startup Splash Release: New High-Resolution Titanium-Obsidian 'P' Flagship Icon deployed across Public, Private, Taskbar, System Tray, Desktop shortcuts, Installer, Discord RPC, and planettweaks.website; Luxury AAA ~6.8s Animated Startup Splash (596x356 studio card, razor-sharp 72x72 PNG emblem, live green REMAPS & MACROS LIVE badge, 4 subsystem status chips, silky 0%-100% progress glide while KeyEngine, keyboard remaps, and macros still boot immediately in parallel in the first ~0.5s with headless CLI flags bypassing UI); Crisp Planet Profiles Header Icon (replaced unsupported broken emoji avatar with the crisp 32x32 flagship emblem); includes all v3.6.5 Native C++20 Macro Engine v4, Universal hid.dll Controller Engine, and Remodeled 14-Theme Visual Studio improvements."
 }
