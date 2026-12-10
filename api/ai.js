@@ -773,7 +773,7 @@ export default async function handler(req, res) {
       ok: true,
       status: 'online',
       service: 'Planet AI Cloud Gateway',
-      version: '3.6.6',
+      version: '3.6.7',
       protocol: 'gemini-interactions-v1beta',
       authMode: 'supabase-jwt-required',
       rateLimitStore: sharedRedis ? 'shared-redis' : 'instance-memory',

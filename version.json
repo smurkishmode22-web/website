@@ -1,10 +1,10 @@
 {
-  "version": "3.6.6",
-  "title": "Planet Tweaks v3.6.6",
-  "releaseDate": "2026-12-06",
+  "version": "3.6.7",
+  "title": "Planet Tweaks v3.6.7",
+  "releaseDate": "2026-12-09",
   "mandatory": true,
-  "downloadUrl": "https://www.planettweaks.website/downloads/PlanetTweaks_Setup_v3.6.6_Latest.exe",
+  "downloadUrl": "https://www.planettweaks.website/downloads/PlanetTweaks_Setup_v3.6.7_Latest.exe",
   "installerSizeMb": "52.9 MB",
-  "sha256": "E73FB741815888402097287D0D886F48779DA283B6D360934BA8653FFA1F530B",
-  "releaseNotes": "v3.6.6 Flagship Branding & AAA Startup Splash Release: New High-Resolution Titanium-Obsidian 'P' Flagship Icon deployed across Public, Private, Taskbar, System Tray, Desktop shortcuts, Installer, Discord RPC, and planettweaks.website; Luxury AAA ~6.8s Animated Startup Splash (596x356 studio card, razor-sharp 72x72 PNG emblem, live green REMAPS & MACROS LIVE badge, 4 subsystem status chips, silky 0%-100% progress glide while KeyEngine, keyboard remaps, and macros still boot immediately in parallel in the first ~0.5s with headless CLI flags bypassing UI); Crisp Planet Profiles Header Icon (replaced unsupported broken emoji avatar with the crisp 32x32 flagship emblem); includes all v3.6.5 Native C++20 Macro Engine v4, Universal hid.dll Controller Engine, and Remodeled 14-Theme Visual Studio improvements."
+  "sha256": "2EFA64D121C3AD3B74AB2DC33D0D5DEEAA2BB24642000C66848C90697F299330",
+  "releaseNotes": "v3.6.7 Full Kirillian Remodel, Instant Dashboard, Surgical Pro Packs & Snapshot-Hardened Engine: Complete Kirillian UI overhaul across Dashboard (theme-synced hero, live CPU/RAM/GPU/SSD/Network System Load card, interactive Optimize by Area cards with Area Pack drawer overlays, truthful verified % metrics, clean sidebar with zero dropdown arrows and restored profile header) plus remodeled Pro Packs, Cleaner & Chrome Background Activity Inspector, AppX & Debloat, and PowerToys-style Keyboard Remapper; Instant Non-Blocking Launch with smooth 1.6s DWM-rounded splash and background catalog/hardware pre-warm; Surgical Nov 16/19 Competitive Pro Packs (removed category bloat and rebuilt Zachy Competitive Baseline from the verified Nov 16 snapshot so clicks and edits stay razor-crisp); Upgraded Windows Scancode Map & Desktop Hook Remapper (zero silent startup writes, accurate boot-vs-pending restart diagnostics, Disable / None mapping); Added Snipping Tool screenshot notification and Windows app toast policy toggles, residual-only Chrome/Edge background inspector, and exact pre-change snapshot Undos for CPU Core Parking, Browser/Spotify/Brave/Discord/Chrome helpers, and AMD ULPS."
 }
