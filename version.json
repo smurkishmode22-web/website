@@ -1,10 +1,10 @@
 {
-  "version": "3.6.7",
-  "title": "Planet Tweaks v3.6.7",
-  "releaseDate": "2026-12-09",
+  "version": "3.6.8",
+  "title": "Planet Tweaks v3.6.8 — Performance Day",
+  "releaseDate": "2026-12-14",
   "mandatory": true,
-  "downloadUrl": "https://www.planettweaks.website/downloads/PlanetTweaks_Setup_v3.6.7_Latest.exe",
-  "installerSizeMb": "52.9 MB",
-  "sha256": "2EFA64D121C3AD3B74AB2DC33D0D5DEEAA2BB24642000C66848C90697F299330",
-  "releaseNotes": "v3.6.7 Full Kirillian Remodel, Instant Dashboard, Surgical Pro Packs & Snapshot-Hardened Engine: Complete Kirillian UI overhaul across Dashboard (theme-synced hero, live CPU/RAM/GPU/SSD/Network System Load card, interactive Optimize by Area cards with Area Pack drawer overlays, truthful verified % metrics, clean sidebar with zero dropdown arrows and restored profile header) plus remodeled Pro Packs, Cleaner & Chrome Background Activity Inspector, AppX & Debloat, and PowerToys-style Keyboard Remapper; Instant Non-Blocking Launch with smooth 1.6s DWM-rounded splash and background catalog/hardware pre-warm; Surgical Nov 16/19 Competitive Pro Packs (removed category bloat and rebuilt Zachy Competitive Baseline from the verified Nov 16 snapshot so clicks and edits stay razor-crisp); Upgraded Windows Scancode Map & Desktop Hook Remapper (zero silent startup writes, accurate boot-vs-pending restart diagnostics, Disable / None mapping); Added Snipping Tool screenshot notification and Windows app toast policy toggles, residual-only Chrome/Edge background inspector, and exact pre-change snapshot Undos for CPU Core Parking, Browser/Spotify/Brave/Discord/Chrome helpers, and AMD ULPS."
+  "downloadUrl": "https://www.planettweaks.website/downloads/PlanetTweaks_Setup_v3.6.8_Latest.exe",
+  "installerSizeMb": "53.0 MB",
+  "sha256": "410C214516AE5A0ED3707E89CCF235F4C11D5671224131D38CBC3C9A0F80EA3F",
+  "releaseNotes": "v3.6.8 Performance Day Edition: Full tweak & safety audit removing 6 debunked/broken tweaks + replacing 5 verified safe latency & Chrome policies; re-aligned Surgical Pro Packs strictly to their purpose; upgraded Controller Macros (Cloud safety floors + new Controller 1-Tap Scroll Reset macro + 180ms slider debounce); upgraded Key Remapper to separate Hook-only edits from Kernel Scancode Map restarts + added full Fortnite keybinds; remodeled System Tools to the Kirillian Cockpit; added Fortnite Optimizer tab with atomic GameUserSettings.ini backup/restore + non-invasive click-through FSA Visual Reset Ring; launched Planet Tokens (+10/active hr + action rewards), 5-rarity Card Packs, Custom 3-color Themes, Interactive Companion Mini Pets & Friend-to-Friend Trade Hub."
 }
