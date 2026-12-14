@@ -1,10 +1,10 @@
 {
-  "version": "3.6.8",
-  "title": "Planet Tweaks v3.6.8 — Performance Day",
+  "version": "3.6.9",
+  "title": "Planet Tweaks v3.6.9 — Neon Audit Polish & Performance Day",
   "releaseDate": "2026-12-14",
   "mandatory": true,
-  "downloadUrl": "https://www.planettweaks.website/downloads/PlanetTweaks_Setup_v3.6.8_Latest.exe",
+  "downloadUrl": "https://www.planettweaks.website/downloads/PlanetTweaks_Setup_v3.6.9_Latest.exe",
   "installerSizeMb": "53.0 MB",
-  "sha256": "410C214516AE5A0ED3707E89CCF235F4C11D5671224131D38CBC3C9A0F80EA3F",
-  "releaseNotes": "v3.6.8 Performance Day Edition: Full tweak & safety audit removing 6 debunked/broken tweaks + replacing 5 verified safe latency & Chrome policies; re-aligned Surgical Pro Packs strictly to their purpose; upgraded Controller Macros (Cloud safety floors + new Controller 1-Tap Scroll Reset macro + 180ms slider debounce); upgraded Key Remapper to separate Hook-only edits from Kernel Scancode Map restarts + added full Fortnite keybinds; remodeled System Tools to the Kirillian Cockpit; added Fortnite Optimizer tab with atomic GameUserSettings.ini backup/restore + non-invasive click-through FSA Visual Reset Ring; launched Planet Tokens (+10/active hr + action rewards), 5-rarity Card Packs, Custom 3-color Themes, Interactive Companion Mini Pets & Friend-to-Friend Trade Hub."
+  "sha256": "F39ACDCFC245F830A0D212332130E33005E17C3E2F3244B4ECD7F3B1243D8E7B",
+  "releaseNotes": "v3.6.9 Neon Audit Polish: Fixed Card Pack unlockable macro presets (Controller 1-Tap Scroll Reset on L3 + Drag/Double Edit Select keys); upgraded friend macro trading to preserve all Drag Select, Instant Build, Controller & 0ms delay fields while keeping imports Disabled; added live Cloud Trade Room Friend Offer parsing, Refresh Room RPC, and HttpResponseMessage disposal; fixed signed-in PLNTTRADE1 offline replay fallback with strict HTTP status handling; fixed semantic theme badge brushes across Tokens & Trade; updated Fortnite competitive preset to UE5 Performance Mode (PreferredFeatureLevel=es31, bPreferD3D12InGame=False) and added Fortnite/GeForce NOW foreground focus filter, debounced slider saves, frozen brushes, and clean WndProc teardown; removed Chrome Password Leak Detection suppression for browser security; paused active token tracking when hidden to tray and updated all in-app/web release notes."
 }
