@@ -1,10 +1,10 @@
 {
-  "version": "3.6.9",
-  "title": "Planet Tweaks v3.6.9 — Neon Audit Polish & Performance Day",
-  "releaseDate": "2026-12-14",
-  "mandatory": true,
-  "downloadUrl": "https://www.planettweaks.website/downloads/PlanetTweaks_Setup_v3.6.9_Latest.exe",
-  "installerSizeMb": "53.0 MB",
-  "sha256": "F39ACDCFC245F830A0D212332130E33005E17C3E2F3244B4ECD7F3B1243D8E7B",
-  "releaseNotes": "v3.6.9 Neon Audit Polish: Fixed Card Pack unlockable macro presets (Controller 1-Tap Scroll Reset on L3 + Drag/Double Edit Select keys); upgraded friend macro trading to preserve all Drag Select, Instant Build, Controller & 0ms delay fields while keeping imports Disabled; added live Cloud Trade Room Friend Offer parsing, Refresh Room RPC, and HttpResponseMessage disposal; fixed signed-in PLNTTRADE1 offline replay fallback with strict HTTP status handling; fixed semantic theme badge brushes across Tokens & Trade; updated Fortnite competitive preset to UE5 Performance Mode (PreferredFeatureLevel=es31, bPreferD3D12InGame=False) and added Fortnite/GeForce NOW foreground focus filter, debounced slider saves, frozen brushes, and clean WndProc teardown; removed Chrome Password Leak Detection suppression for browser security; paused active token tracking when hidden to tray and updated all in-app/web release notes."
+    "version":  "3.7.0",
+    "title":  "Planet Tweaks v3.7.0 — PC Crash Doctor, Deep Pro Packs \u0026 Trade Arena",
+    "releaseDate":  "2026-12-15",
+    "mandatory":  true,
+    "downloadUrl":  "https://www.planettweaks.website/downloads/PlanetTweaks_Setup_v3.7.0_Latest.exe",
+    "installerSizeMb":  "53.0 MB",
+    "sha256":  "52E8ADE6DD0F2E3940A86A04BD4566D47CD2D4E487678B2847312A86B10A5864",
+    "releaseNotes":  "v3.7.0 Master Release: Brand-new PC Crash \u0026 Lag Doctor (System Tools -\u003e Crash \u0026 Lag Doctor) with 14-day GPU TDR 4101 / WATCHDOG / HAL 15 IOMMU / PnP Code 31 correlator, global permanent block + auto-repair for AMD EnableVCNDPG=0 crashes, WMI GPU \u0026 chipset driver inventory with vendor links, consent-based Discord (UTF-8 no BOM) / Chrome / Brave GPU Hardware Acceleration guard, native wlanapi.dll Wi-Fi AutoConfig \u0026 Media Streaming Mode control, read-only Service Impact Analyzer, shader cache cleanup, and cancellable live DISM + SFC repair; ground-up 2-column dark-glass Friend Trade Arena with server-authoritative Ready/Accept locking, hardened 9-RPC Supabase trade schema, rare unlockable Safe Tweak Presets in Card Packs, crisp top-bar Coin/Planet vector icon, toggleable persistent bottom-sidebar Mini Pet companion widget, and clean Esports Hub routing (zero duplicate sidebar tabs); doubled Max FPS / Clix Max FPS / Potato Max FPS depth with verified Keep/Gate heavy hitters; added Controller Instant Build (Wall/Floor/Stair/Cone) \u0026 Controller Zen Mantle macros with guaranteed key-up pairing; scrubbed retired dead UI/manifests and simplified website login."
 }

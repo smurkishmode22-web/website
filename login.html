@@ -671,7 +671,6 @@
           <div class="mode-switcher" role="tablist" aria-label="Authentication mode">
             <button type="button" class="mode-btn active" id="tabSignIn" data-mode="signin">Sign In</button>
             <button type="button" class="mode-btn" id="tabSignUp" data-mode="signup">Create Account</button>
-            <button type="button" class="mode-btn" id="tabMagic" data-mode="magic">Magic Link</button>
           </div>
 
           <form id="authForm">
@@ -913,21 +912,14 @@
           heading.textContent = 'Welcome back';
           sub.textContent = 'Sign in to your Planet Tweaks Cloud account or continue with Google.';
           submitText.textContent = 'Sign In to Planet Cloud';
-        } else if (mode === 'signup') {
+        } else {
           tagGroup.style.display = 'block';
           pwGroup.style.display = 'block';
           pwInput.required = true;
           pwInput.autocomplete = 'new-password';
           heading.textContent = 'Create free account';
-          sub.textContent = 'Reserve your GamerTag and unlock 26-tool Planet AI & cloud profiles.';
+          sub.textContent = 'Reserve your GamerTag and unlock built-in Planet AI & cloud profiles.';
           submitText.textContent = 'Create Planet Cloud Account';
-        } else {
-          tagGroup.style.display = 'none';
-          pwGroup.style.display = 'none';
-          pwInput.required = false;
-          heading.textContent = 'Passwordless Magic Link';
-          sub.textContent = 'We will email you a secure 1-click sign-in link — no password required.';
-          submitText.textContent = 'Send 1-Click Magic Link';
         }
       }
 
@@ -977,7 +969,7 @@
                 window.setTimeout(function () { window.location.href = 'index.html'; }, 1200);
               }
             }
-          } else if (currentMode === 'signup') {
+          } else {
             setStatus('Creating your Planet Cloud account...', 'loading');
             const { data, error } = await ptClient.auth.signUp({
               email,
@@ -1003,25 +995,6 @@
             } else {
               setStatus('Verification email sent to <strong>' + escapeHtml(email) + '</strong>. Click the link in your inbox to activate your account.', 'success');
             }
-          } else {
-            if (isDesktopFlow && !callbackPortValid) {
-              setStatus('Invalid desktop callback port. Please restart Sign In from Planet Tweaks.', 'error');
-              return;
-            }
-            setStatus('Sending 1-click magic link...', 'loading');
-            const qs = isDesktopFlow
-              ? `?port=${EXPECTED_CALLBACK_PORT}` + (oauthState ? `&state=${encodeURIComponent(oauthState)}` : '')
-              : '';
-            const redirectUrl = window.location.origin + window.location.pathname + qs;
-            const { error } = await ptClient.auth.signInWithOtp({
-              email,
-              options: { emailRedirectTo: redirectUrl }
-            });
-            if (error) {
-              setStatus(formatError(error, 'Could not send magic link.'), 'error');
-              return;
-            }
-            setStatus('Magic link sent to <strong>' + escapeHtml(email) + '</strong>. Check your inbox to sign in instantly.', 'success');
           }
         } catch (err) {
           setStatus(formatError(err, 'Unexpected authentication error.'), 'error');
