@@ -1,10 +1,10 @@
 {
-    "version": "3.7.1",
-    "title": "Planet Tweaks v3.7.1 — Vector Window Chrome, Foil Card Packs, Live Trade Arena & KeyEngine Recovery",
+    "version": "3.7.2",
+    "title": "Planet Tweaks v3.7.2 — Self-Contained Launch Hotfix, Live Visual Trade Previews & Recent Friends",
     "releaseDate": "2026-12-19",
     "mandatory": true,
-    "downloadUrl": "https://www.planettweaks.website/downloads/PlanetTweaks_Setup_v3.7.1_Latest.exe",
+    "downloadUrl": "https://www.planettweaks.website/downloads/PlanetTweaks_Setup_v3.7.2_Latest.exe",
     "installerSizeMb": "53.0 MB",
-    "sha256": "529E52C2556C7648A0CEEA933716A73D24972D79C740D841D7E6F8951393A6AF",
-    "releaseNotes": "v3.7.1 Release: Crisp vector Minimize/Maximize/Restore/Close window controls with Windows red danger hover (#E81123), caption-only double-click maximize, clean Kirillian responsive top-bar labels, dynamic release size display, and configurable Close-to-Tray setting (clean exit by default + explicit Exit button); live 10-RPC Supabase Trade Room schema deployed (eliminating HTTP 404), redesigned 2-row Trade Room header & 2-column Arena with serialized 3-second auto-polling, Active Setup copy sharing (Active Theme, Safe Active Tweaks, Active Key Remaps, Active Macros with ACTIVE badges — always sharing safe copies & keeping imported macros/remaps Disabled), strict nested hex/macro/preset payload validation + crash-safe claim recovery, and fullscreen interactive Foil Booster Pack rip-open & card-flip reveal overlay; Native C++20 KeyEngine 4-case stale-owner recovery eliminating dropped R->U/remap presses + single-flight exponential-backoff auto-restart after heartbeat stalls + 32 passing native self-tests; atomic LSO adapter snapshots and dynamic profile version tagging."
+    "sha256": "2CE290668753C6775E62A599B8A315D0CBE729D67DC690ED013D54303A68B8B6",
+    "releaseNotes": "v3.7.2 Release: Emergency self-contained packaging hotfix restoring true includedFrameworks runtimeconfig.json so the installer runs cleanly without .NET runtime prompts (enforced permanently by fail-closed Check 77 with negative tests across both Public and Private publish outputs); Trading Arena upgraded with live visual previews directly on trade slots (4-dot theme swatches, macro bind/delay pills, remap pair chips, safe tweak counts), click-to-inspect miniature Planet Tweaks Theme Mockup & Macro/Remap/Tweak preview card, and Recent Friends quick-select room history; cleaned stale Anti-Ghosting tooltip and pruned legacy installers from website deploy for fast CDN publishing."
 }
