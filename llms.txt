@@ -1,14 +1,16 @@
-# Planet Tweaks v3.7.0
+# Planet Tweaks v3.7.1
 
 > Official Windows 10/11 desktop performance, Kirillian workspace dashboard, Fortnite Optimizer & FSA Visual Reset Ring, Planet Tokens & Friend Trade Hub, photorealistic input studio, keyboard scancode remapper, universal controller macros, clip compression, verified app debloat, and AI PC management utility.
 > Website: https://www.planettweaks.website
-> Download: https://www.planettweaks.website/downloads/PlanetTweaks_Setup_v3.7.0_Latest.exe
+> Download: https://www.planettweaks.website/downloads/PlanetTweaks_Setup_v3.7.1_Latest.exe
 > Version Manifest: https://www.planettweaks.website/version.json
 
 ## Overview
 Planet Tweaks is a free, lightweight Windows 10/11 (64-bit) desktop platform (~53.0 MB installer) engineered around one principle: measure what Windows actually reports, change only what can be verified, and restore exactly what was there before.
 
-## Core Capabilities in v3.7.0
+## Core Capabilities in v3.7.1
+- **Crisp Vector Window Chrome, Interactive Foil Card Packs & Live Cloud Trade Arena**: Native vector Minimize/Maximize/Restore/Close controls with red danger hover and configurable Close-to-Tray setting; interactive metallic Foil Booster Pack rip-open & card-flip reveal overlay; live 10-RPC authenticated Supabase Trade Rooms with 3-second auto-polling, Active Setup copy sharing (Theme, Safe Tweaks, Key Remaps, Macros), hardened nested payload validation, and crash-safe claim recovery.
+- **Native C++20 KeyEngine Stale-Owner Recovery & Bounded Auto-Restart**: 4-case ownership discrimination eliminating dropped remap presses after focus switches or missed key-ups, single-flight exponential-backoff native recovery after heartbeat stalls, and atomic per-adapter LSO snapshots.
 - **PC Crash & Lag Doctor**: Live 14-day GPU TDR 4101 / WATCHDOG / HAL 15 IOMMU / PnP Code 31 Event Log correlator, permanent global safety block + auto-repair for AMD `EnableVCNDPG=0` crashes, WMI GPU & chipset driver inventory with official vendor support links, consent-based Discord (UTF-8 no-BOM JSON) / Chrome / Brave GPU Hardware Acceleration guard, native `wlanapi.dll` Wi-Fi AutoConfig & Media Streaming Mode control, read-only Service Impact Analyzer, shader cache cleaner, and live-progress cancellable DISM + SFC integrity repair.
 - **Fortnite Optimizer & Non-Invasive FSA Visual Reset Ring**: Schema-preserving atomic `GameUserSettings.ini` clarity presets (UE5 Performance Mode `PreferredFeatureLevel=es31`, `bPreferD3D12InGame=False`, Motion Blur/VSync/Replays off, automatic backups & 1-click restore) plus a click-through screen-space First-Shot Accuracy visual timing ring with Fortnite/GeForce NOW foreground focus filtering and zero game memory reads.
 - **Planet Tokens, Card Packs, Persistent Mini Pets & 2-Column Friend Trade Arena**: Earn +10 Planet Tokens per active hour (paused cleanly when minimized or hidden to tray) plus action bonuses; unlock 5-rarity Card Packs with custom 3-color themes, ready-to-bind opt-in Macro Presets, rare Safe Tweak Presets (inspect before opt-in apply), collectibles, and toggleable persistent bottom-sidebar Mini Pets; swap via hardened 9-RPC authenticated Supabase Trade Rooms or integrity-checked `PLNTTRADE1:` share packets.
