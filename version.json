@@ -1,10 +1,10 @@
 {
-    "version": "3.7.3",
-    "title": "Planet Tweaks v3.7.3 — Close/Tray Fix, Live Startup Scan, Drag Edit & LJ Classic, Visual Mouse Studio & 100+ Normal/Maximum Pro Packs",
-    "releaseDate": "2026-12-19",
-    "mandatory": true,
-    "downloadUrl": "https://www.planettweaks.website/downloads/PlanetTweaks_Setup_v3.7.3_Latest.exe",
-    "installerSizeMb": "53.1 MB",
-    "sha256": "48CAE25688E781EA232E93FBEC052CFB29723F7C34E2064F4771A3E59953EF91",
-    "releaseNotes": "v3.7.3 Release: Fixed Close (X) / Tray / single-instance zombie relaunch lockout under OnExplicitShutdown with clean Mutex teardown and SessionEnding reboot bypass; added full live startup registry + bounded command verification during the Startup Splash so Dashboard Frame 0 displays verified counts immediately; supercharged Drag Edit (Native C++20 high-res waitable timer + Anti-Drop fast-tap commit + fixed Controller Confirm-on-Release & 2ms default); rebuilt Separate-Trigger LJ Classic (Instant Edit-to-Shoot) across Native C++20 KeyEngine & Controller with 150us mechanical-bounce filtering (38/38 native self-tests); launched Visual Mouse Studio with real Windows HID mouse discovery, interactive 7-button diagram, Click-a-Button Mouse & Controller Macro Pickers, and 10 Hz RawInput HUD; overhauled all 15 Pro Packs with Normal Safe vs Maximum Competitive Mode (100+ genuine verified zero-conflict tweaks minimum per pack with strict laptop thermal guards and ironclad permanent safety bans)."
+    "version":  "3.7.3",
+    "title":  "Planet Tweaks v3.7.3 — Close/Tray Fix, Live Startup Scan, Drag Edit \u0026 LJ Classic, Visual Mouse Studio \u0026 100+ Normal/Maximum Pro Packs",
+    "releaseDate":  "2026-12-19",
+    "mandatory":  true,
+    "downloadUrl":  "https://www.planettweaks.website/downloads/PlanetTweaks_Setup_v3.7.3_Latest.exe",
+    "installerSizeMb":  "53.1 MB",
+    "sha256":  "48CAE25688E781EA232E93FBEC052CFB29723F7C34E2064F4771A3E59953EF91",
+    "releaseNotes":  "v3.7.3 Release: Fixed Close (X) / Tray / single-instance zombie relaunch lockout under OnExplicitShutdown with clean Mutex teardown and SessionEnding reboot bypass; added full live startup registry + bounded command verification during the Startup Splash so Dashboard Frame 0 displays verified counts immediately; supercharged Drag Edit (Native C++20 high-res waitable timer + Anti-Drop fast-tap commit + fixed Controller Confirm-on-Release \u0026 2ms default); rebuilt Separate-Trigger LJ Classic (Instant Edit-to-Shoot) across Native C++20 KeyEngine \u0026 Controller with 150us mechanical-bounce filtering (38/38 native self-tests); launched Visual Mouse Studio with real Windows HID mouse discovery, interactive 7-button diagram, Click-a-Button Mouse \u0026 Controller Macro Pickers, and 10 Hz RawInput HUD; overhauled all 15 Pro Packs with Normal Safe vs Maximum Competitive Mode (100+ genuine verified zero-conflict tweaks minimum per pack with strict laptop thermal guards and ironclad permanent safety bans)."
 }
