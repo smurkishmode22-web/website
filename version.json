@@ -1,10 +1,10 @@
 {
-  "version": "3.7.4",
-  "title": "Planet Tweaks v3.7.4 — Full-App Wallpaper & Colored Glass Studio, Stuck-Alt Fix, Fixed Fast Pickup, Domain-Scoped Pro Packs, 1-Tab Input Studio & Free Console Tweaks",
+  "version": "3.7.5",
+  "title": "Planet Tweaks v3.7.5 — Cleaner Windows PC App + Free Xbox & PlayStation Console Tweaks Now Live on planettweaks.website",
   "releaseDate": "2026-12-20",
   "mandatory": true,
-  "downloadUrl": "https://www.planettweaks.website/downloads/PlanetTweaks_Setup_v3.7.4_Latest.exe",
+  "downloadUrl": "https://www.planettweaks.website/downloads/PlanetTweaks_Setup_v3.7.5_Latest.exe",
   "installerSizeMb": "54.8 MB",
-  "sha256": "DB5371EEC463CBEE72B18B596EA6B4A132370323DB2D99C2C3C52BC97BD20916",
-  "releaseNotes": "v3.7.4 Release: Launched Full-App Wallpaper & Colored Glass Studio (Emerald Monsoon, Obsidian Aurora, Kyoto Midnight, or custom PC image with live brightness, glass depth & tint controls; always initializes on solid Deep Solix Blue on install/update until changed, then persists permanently); fixed Pro Packs Maximum Mode 370-tweak leak so every specialty pack strictly contains tweaks matching its own domain while All-In-One remains the full suite; fixed Fast Pickup default bind ('E'), frame-synced defaults (12ms/12ms local, 20ms/20ms Cloud with consistent 14ms/12ms Cloud floor), slider restart serialization, and archived LJ Classic; eliminated stuck Left Alt / Ctrl / Shift / Win / Esc modifier locks in Native C++20 KeyEngine (41/41 self-tests) and moved KeyEngine + Macros + Remaps initialization to immediate startup; replaced 71 startup PowerShell child processes with 1 batched RunspacePool + 12h command-probe cache so active tweak counts never jump; added one-time v3.7.4 Close-to-Tray migration; merged Keyboard & Mouse into 1 unified Input Studio tab with safe picker macro pause; and added 100% Free Guided Step-by-Step Xbox Series X|S & PlayStation 5 Console Tweaks."
+  "sha256": "C12DF1E373F35929BE00B31BBE1713A0038149F61FC639F060AD55222F02653B",
+  "releaseNotes": "v3.7.5 Release: Moved the free Xbox Series X|S & PlayStation 5 Console Tweaks out of the Windows PC desktop app and launched an upgraded 100% Free interactive Console Optimizer directly on planettweaks.website/console.html (18 verified step-by-step tweaks per console covering Ping & Network DNS/Open NAT/QoS, KBM-on-Console polling & USB delay reduction, DualSense wired USB & Xbox controller delay, 120 Hz display scanout, system overhead, and Fortnite 120 FPS); cleaned up the Windows PC sidebar while keeping all recent upgrades intact (Full-App Wallpaper & Colored Glass Studio starting on Deep Solix Blue, domain-scoped Pro Packs, fixed Fast Pickup, stuck-Alt KeyEngine immunity, instant batched startup scan, 1-tab Keyboard & Mouse Studio, and one-time Close-to-Tray migration)."
 }
