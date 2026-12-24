@@ -1,14 +1,14 @@
-# Planet Tweaks v3.7.6
+# Planet Tweaks v3.7.7
 
 > Official Windows 10/11 desktop performance, Kirillian workspace dashboard, unified 90+ competitive Pro Packs, Peripherals Mouse Hub & 8000 Hz Raw Input Mouse Check Lab, Native C++20 KeyEngine remapper & macro studio, 15-target System & Per-Game Cache Cleaner, interactive System Tools pop-up cockpit, PC Crash & Lag Doctor, clip compression, verified app debloat, and AI PC management utility.
 > Website: https://www.planettweaks.website
-> Download: https://www.planettweaks.website/downloads/PlanetTweaks_Setup_v3.7.6_Latest.exe
+> Download: https://www.planettweaks.website/downloads/PlanetTweaks_Setup_v3.7.7_Latest.exe
 > Version Manifest: https://www.planettweaks.website/version.json
 
 ## Overview
 Planet Tweaks is a free, lightweight Windows 10/11 (64-bit) desktop platform engineered around one principle: measure what Windows actually reports, change only what can be verified, and restore exactly what was there before.
 
-## Core Capabilities in v3.7.6
+## Core Capabilities in v3.7.7
 - **Live Verified Dashboard Counts & Multi-Engine GPU Load**: Eliminated stale activity history resurrection and stock-default count inflation; upgraded PDH GPU monitoring to multi-engine Task Manager semantics with automatic recovery so AMD Vega/Radeon, NVIDIA, and Intel GPUs always display live load cleanly.
 - **Unified Safe + Maximum Competitive Pro Packs & Expanded Tweak Tabs**: Removed mode switcher clutter so every topic Pro Pack ships 90–370 hardware-filtered safe + competitive tweaks with cached instant open; expanded Max FPS, Input Delay, and Network tabs to surface complete domain coverage.
 - **Safe Background Process Lowerer & Hardened Audio/KeyEngine Shield**: Lowers safe background updaters/telemetry to BelowNormal priority with zero forced kills and exact priority restoration while strictly shielding audio drivers, VoiceMod, Discord, KeyEngine, StarDesk, GPU drivers, and anti-cheats.
