@@ -1,10 +1,10 @@
 {
-  "version": "3.7.5",
-  "title": "Planet Tweaks v3.7.5 — Cleaner Windows PC App + Free Xbox & PlayStation Console Tweaks Now Live on planettweaks.website",
-  "releaseDate": "2026-12-20",
+  "version": "3.7.6",
+  "title": "Planet Tweaks v3.7.6 — Trio Deep-Research Overhaul: True Live Tweak Counts, Unified 90+ Pro Packs, Mouse Check Lab, 15-Target Cleaner & Drag-Drop Tabs",
+  "releaseDate": "2026-12-24",
   "mandatory": true,
-  "downloadUrl": "https://www.planettweaks.website/downloads/PlanetTweaks_Setup_v3.7.5_Latest.exe",
+  "downloadUrl": "https://www.planettweaks.website/downloads/PlanetTweaks_Setup_v3.7.6_Latest.exe",
   "installerSizeMb": "54.8 MB",
-  "sha256": "C12DF1E373F35929BE00B31BBE1713A0038149F61FC639F060AD55222F02653B",
-  "releaseNotes": "v3.7.5 Release: Moved the free Xbox Series X|S & PlayStation 5 Console Tweaks out of the Windows PC desktop app and launched an upgraded 100% Free interactive Console Optimizer directly on planettweaks.website/console.html (18 verified step-by-step tweaks per console covering Ping & Network DNS/Open NAT/QoS, KBM-on-Console polling & USB delay reduction, DualSense wired USB & Xbox controller delay, 120 Hz display scanout, system overhead, and Fortnite 120 FPS); cleaned up the Windows PC sidebar while keeping all recent upgrades intact (Full-App Wallpaper & Colored Glass Studio starting on Deep Solix Blue, domain-scoped Pro Packs, fixed Fast Pickup, stuck-Alt KeyEngine immunity, instant batched startup scan, 1-tab Keyboard & Mouse Studio, and one-time Close-to-Tray migration)."
+  "sha256": "E6397F562BD921660E4CA1AB6D49600360382D3863E46F31CDED3439F32AD811",
+  "releaseNotes": "v3.7.6 Trio Deep-Research Overhaul: Fixed active tweak counter drift (true live Windows registry/service readback) and GPU Load N/A telemetry on AMD/NVIDIA/Intel GPUs; rebuilt Game Booster with strict Audio/Discord/Voicemod/KeyEngine/StarDesk shields plus a non-destructive Safe Background Process Lowerer; added native KeyEngine + C# Macro Conflict Validator and redesigned the Macro Configure Studio with clear plain-English Fortnite bind guides; unified Pro Packs to 90–370 verified Safe + Max competitive tweaks with instant cached opening; expanded Potato/Max FPS, Low Latency, and Network category coverage plus 7 hardware-proven tweaks (USB Anti-Sleep, Auto-Trace Zero-Overlap IRQ Pinning, 5 GHz Wi-Fi Preference, Full-Client GeForce NOW DSCP 46, Clean CPU Core Unpark, Discord & Voicemod GPU Accel Off); remodeled App Tuner into 3 clean tabs; upgraded Cleaner & Temp with true complete deletion reporting and 15 per-game/app cache cleaners; upgraded System Tools into clean temporary modal pop-ups (including interactive Mic Isolation picker); launched Peripherals Mouse Hub + Mouse Check Lab (live 5-button bounce tester & 8000 Hz RawInput polling lab); added drag-and-drop tab reordering in Customize Mode, responsive top-bar min/max/close protection (MinWidth 960), merged Aphrodite & Z-Tweaks into Community Tweaks, moved Network into Hardware, and cleanly archived Tweak Lab, Anti-Ghosting, Sens/eDPI, Planet Tokens, and Fortnite Optimizer."
 }

@@ -1,26 +1,25 @@
-# Planet Tweaks v3.7.5
+# Planet Tweaks v3.7.6
 
-> Official Windows 10/11 desktop performance, Kirillian workspace dashboard, Fortnite Optimizer & FSA Visual Reset Ring, Planet Tokens & Friend Trade Hub, photorealistic input studio, keyboard scancode remapper, universal controller macros, clip compression, verified app debloat, and AI PC management utility.
+> Official Windows 10/11 desktop performance, Kirillian workspace dashboard, unified 90+ competitive Pro Packs, Peripherals Mouse Hub & 8000 Hz Raw Input Mouse Check Lab, Native C++20 KeyEngine remapper & macro studio, 15-target System & Per-Game Cache Cleaner, interactive System Tools pop-up cockpit, PC Crash & Lag Doctor, clip compression, verified app debloat, and AI PC management utility.
 > Website: https://www.planettweaks.website
-> Download: https://www.planettweaks.website/downloads/PlanetTweaks_Setup_v3.7.5_Latest.exe
+> Download: https://www.planettweaks.website/downloads/PlanetTweaks_Setup_v3.7.6_Latest.exe
 > Version Manifest: https://www.planettweaks.website/version.json
 
 ## Overview
-Planet Tweaks is a free, lightweight Windows 10/11 (64-bit) desktop platform (~54.8 MB installer) engineered around one principle: measure what Windows actually reports, change only what can be verified, and restore exactly what was there before.
+Planet Tweaks is a free, lightweight Windows 10/11 (64-bit) desktop platform engineered around one principle: measure what Windows actually reports, change only what can be verified, and restore exactly what was there before.
 
-## Core Capabilities in v3.7.5
-- **Crisp Vector Window Chrome, Interactive Foil Card Packs & Live Cloud Trade Arena**: Native vector Minimize/Maximize/Restore/Close controls with red danger hover and configurable Close-to-Tray setting; interactive metallic Foil Booster Pack rip-open & card-flip reveal overlay; live 10-RPC authenticated Supabase Trade Rooms with 3-second auto-polling, Active Setup copy sharing (Theme, Safe Tweaks, Key Remaps, Macros), hardened nested payload validation, and crash-safe claim recovery.
-- **Native C++20 KeyEngine Stale-Owner Recovery & Bounded Auto-Restart**: 4-case ownership discrimination eliminating dropped remap presses after focus switches or missed key-ups, single-flight exponential-backoff native recovery after heartbeat stalls, and atomic per-adapter LSO snapshots.
-- **PC Crash & Lag Doctor**: Live 14-day GPU TDR 4101 / WATCHDOG / HAL 15 IOMMU / PnP Code 31 Event Log correlator, permanent global safety block + auto-repair for AMD `EnableVCNDPG=0` crashes, WMI GPU & chipset driver inventory with official vendor support links, consent-based Discord (UTF-8 no-BOM JSON) / Chrome / Brave GPU Hardware Acceleration guard, native `wlanapi.dll` Wi-Fi AutoConfig & Media Streaming Mode control, read-only Service Impact Analyzer, shader cache cleaner, and live-progress cancellable DISM + SFC integrity repair.
-- **Fortnite Optimizer & Non-Invasive FSA Visual Reset Ring**: Schema-preserving atomic `GameUserSettings.ini` clarity presets (UE5 Performance Mode `PreferredFeatureLevel=es31`, `bPreferD3D12InGame=False`, Motion Blur/VSync/Replays off, automatic backups & 1-click restore) plus a click-through screen-space First-Shot Accuracy visual timing ring with Fortnite/GeForce NOW foreground focus filtering and zero game memory reads.
-- **Planet Tokens, Card Packs, Persistent Mini Pets & 2-Column Friend Trade Arena**: Earn +10 Planet Tokens per active hour (paused cleanly when minimized or hidden to tray) plus action bonuses; unlock 5-rarity Card Packs with custom 3-color themes, ready-to-bind opt-in Macro Presets, rare Safe Tweak Presets (inspect before opt-in apply), collectibles, and toggleable persistent bottom-sidebar Mini Pets; swap via hardened 9-RPC authenticated Supabase Trade Rooms or integrity-checked `PLNTTRADE1:` share packets.
-- **Deep Max FPS Pro Packs & Placebo-Audited Catalog**: Doubled Max FPS / Clix Max FPS / Potato Max FPS depth with verified Keep/Gate GPU, power, overlay, background-app, and DWM heavy hitters, alongside Low-Latency, Snappy Windows, and Network Pro Packs with exact pre-change snapshot Undos.
-- **Universal Controller Engine & Native C++20 Macro Engine**: Official Windows `hid.dll` Preparsed Data decoding + `IG_` XInput separation, Controller 1-Tap Scroll Reset (`ctrl_reset_confirm`), Controller Instant Build (`ctrl_instant_build`), Controller Zen Mantle (`ctrl_zen_mantle`), Cloud safety timing floors, pass-through Drag Edit, Double Edit, Infinite Edit, Fast Pickup, and Per-Key Custom Timing.
-- **DirectComposition GPU Crosshair, Photorealistic Input Studio & 26-Tool Planet AI**: Pure COM DirectComposition reticle overlay with GDI fallback, pixel-calibrated 87-key TKL + PS5/Xbox controller labs, FFprobe/FFmpeg <= 25 MB 2-pass Clip Compressor, Native WLAN Wi-Fi Scanner, Read-Only Health Center, and 14-Theme Visual Studio Gallery.
+## Core Capabilities in v3.7.6
+- **Live Verified Dashboard Counts & Multi-Engine GPU Load**: Eliminated stale activity history resurrection and stock-default count inflation; upgraded PDH GPU monitoring to multi-engine Task Manager semantics with automatic recovery so AMD Vega/Radeon, NVIDIA, and Intel GPUs always display live load cleanly.
+- **Unified Safe + Maximum Competitive Pro Packs & Expanded Tweak Tabs**: Removed mode switcher clutter so every topic Pro Pack ships 90–370 hardware-filtered safe + competitive tweaks with cached instant open; expanded Max FPS, Input Delay, and Network tabs to surface complete domain coverage.
+- **Safe Background Process Lowerer & Hardened Audio/KeyEngine Shield**: Lowers safe background updaters/telemetry to BelowNormal priority with zero forced kills and exact priority restoration while strictly shielding audio drivers, VoiceMod, Discord, KeyEngine, StarDesk, GPU drivers, and anti-cheats.
+- **Macro Conflict Validator & Remodeled Configure Studio**: Enforces unique active trigger keys across native C++20 and managed engines (preventing Sprint Edit + Drag Edit collisions), auto-resolves legacy saved conflicts on load, and provides step-by-step Fortnite keybind guides.
+- **Peripherals Mouse Hub & 8000 Hz Raw Input Mouse Check Lab**: Connected mouse HID discovery, live 1:1 Windows pointer speed control, orange movement trail visualizer, interactive 5-button Click & Switch Bounce Tester (zero DoubleClickSpeed tampering), and GetRawInputBuffer + QPC Polling Rate & Jitter Lab up to 8000 Hz.
+- **15-Target System, Game & App Cache Cleaner + Interactive System Tools Pop-Ups**: Honest Scanned / Deleted / Locked-In-Use reporting + auto-rescan across Windows Temp, Discord, Fortnite, Roblox, Minecraft, Valorant, Steam, League, Browsers, Thumbnails, and opt-in Shaders/Crash Dumps; interactive modal overlays for Mic Isolation, Crash & Lag Doctor, Damage Scanner, DNS Flush, and Driver Registry Cleanup.
+- **Responsive Window Chrome, Drag-and-Drop Sidebar Customization & Clean App Tuner**: Guaranteed visible Minimize/Maximize/Close controls down to 960x640, mouse drag-and-drop sidebar tab reordering, segmented App Tuner tabs (App Tweaks, Chrome & Edge Inspector, Ghost Boot Services), and unified Community Tweaks Vault (Aphrodite + Z-Tweaks + Chris Titus).
 
 ## Safety & Anti-Cheat Architecture
 - Zero unsigned kernel filter drivers, zero Interception/HidHide/HIDUSBF installs, zero BCD mutations, and zero Defender/Firewall/UAC/VBS/HVCI/TDR tampering.
-- Exact 6-type `RegistryValueKind` pre-mutation snapshots, transactional rollback on mid-apply failures, and backup retention whenever Undo verification is incomplete.
+- Exact 6-type `RegistryValueKind` pre-mutation snapshots, Mouse Freeze Guard (blocks `MouseSpeed=1` over zeroed curves), transactional rollback on mid-apply failures, and backup retention whenever Undo verification is incomplete.
 - SHA-256 verified Windows installer published at https://www.planettweaks.website/version.json.
 
 ## Pages
