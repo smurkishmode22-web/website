@@ -1,21 +1,19 @@
-# Planet Tweaks v3.7.7
+# Planet Tweaks v3.7.8
 
-> Official Windows 10/11 desktop performance, Kirillian workspace dashboard, unified 90+ competitive Pro Packs, Peripherals Mouse Hub & 8000 Hz Raw Input Mouse Check Lab, Native C++20 KeyEngine remapper & macro studio, 15-target System & Per-Game Cache Cleaner, interactive System Tools pop-up cockpit, PC Crash & Lag Doctor, clip compression, verified app debloat, and AI PC management utility.
+> Official Windows 10/11 desktop performance, Kirillian workspace dashboard, KeyEngine v5 Drag Edit A/B Test & AFK Target Window Mode, Native Win32/COM tweak verification, 6-Card Fail-Safe System & Per-Game Cache Cleaner, AppX Media Codec Shield, unified competitive Pro Packs, safe AMD Adrenalin overlay/telemetry tweaks, PC Crash & Lag Doctor, clip compression, verified app debloat, and AI PC management utility.
 > Website: https://www.planettweaks.website
-> Download: https://www.planettweaks.website/downloads/PlanetTweaks_Setup_v3.7.7_Latest.exe
+> Download: https://www.planettweaks.website/downloads/PlanetTweaks_Setup_v3.7.8_Latest.exe
 > Version Manifest: https://www.planettweaks.website/version.json
 
 ## Overview
 Planet Tweaks is a free, lightweight Windows 10/11 (64-bit) desktop platform engineered around one principle: measure what Windows actually reports, change only what can be verified, and restore exactly what was there before.
 
-## Core Capabilities in v3.7.7
-- **Live Verified Dashboard Counts & Multi-Engine GPU Load**: Eliminated stale activity history resurrection and stock-default count inflation; upgraded PDH GPU monitoring to multi-engine Task Manager semantics with automatic recovery so AMD Vega/Radeon, NVIDIA, and Intel GPUs always display live load cleanly.
-- **Unified Safe + Maximum Competitive Pro Packs & Expanded Tweak Tabs**: Removed mode switcher clutter so every topic Pro Pack ships 90–370 hardware-filtered safe + competitive tweaks with cached instant open; expanded Max FPS, Input Delay, and Network tabs to surface complete domain coverage.
-- **Safe Background Process Lowerer & Hardened Audio/KeyEngine Shield**: Lowers safe background updaters/telemetry to BelowNormal priority with zero forced kills and exact priority restoration while strictly shielding audio drivers, VoiceMod, Discord, KeyEngine, StarDesk, GPU drivers, and anti-cheats.
-- **Macro Conflict Validator & Remodeled Configure Studio**: Enforces unique active trigger keys across native C++20 and managed engines (preventing Sprint Edit + Drag Edit collisions), auto-resolves legacy saved conflicts on load, and provides step-by-step Fortnite keybind guides.
-- **Peripherals Mouse Hub & 8000 Hz Raw Input Mouse Check Lab**: Connected mouse HID discovery, live 1:1 Windows pointer speed control, orange movement trail visualizer, interactive 5-button Click & Switch Bounce Tester (zero DoubleClickSpeed tampering), and GetRawInputBuffer + QPC Polling Rate & Jitter Lab up to 8000 Hz.
-- **15-Target System, Game & App Cache Cleaner + Interactive System Tools Pop-Ups**: Honest Scanned / Deleted / Locked-In-Use reporting + auto-rescan across Windows Temp, Discord, Fortnite, Roblox, Minecraft, Valorant, Steam, League, Browsers, Thumbnails, and opt-in Shaders/Crash Dumps; interactive modal overlays for Mic Isolation, Crash & Lag Doctor, Damage Scanner, DNS Flush, and Driver Registry Cleanup.
-- **Responsive Window Chrome, Drag-and-Drop Sidebar Customization & Clean App Tuner**: Guaranteed visible Minimize/Maximize/Close controls down to 960x640, mouse drag-and-drop sidebar tab reordering, segmented App Tuner tabs (App Tweaks, Chrome & Edge Inspector, Ghost Boot Services), and unified Community Tweaks Vault (Aphrodite + Z-Tweaks + Chris Titus).
+## Core Capabilities in v3.7.8
+- **KeyEngine v5 Native Drag Edit A/B Test & Faster Macros**: Adds `MACRO_DRAG_EDIT_TEST` (45/45 C++20 state-machine self-tests) comparing synthetic Win32 `INPUT_MOUSE` Left Click vs `INPUT_KEYBOARD` `KEYEVENTF_SCANCODE` paths at 0ms configured pre-delay (with 150us min activation validation + 2ms select pulse stage and 100% paired release), strips extra high timing floors on Drag Edit, Instant Build (150us min pre-delay at 0ms), and Edit Reset, and surfaces a live PAUSED warning banner with 1-click Resume when global pause is active.
+- **AFK Anti-Idle Macro Target Window Selector**: Pins the AFK macro strictly to a chosen background window via Active Window, Silent Background `PostMessageW` (unsigned bit-31 `lParam`), or Smart Micro-Focus Pulse (for Raw Input games like Roblox with fail-closed active-user idle skip, minimized guard, zero Alt hacks, and best-effort focus restore).
+- **Native Win32/COM Detection & Parallel Startup Probes**: Verifies PowerCfg (`powrprof.dll`), Scheduled Tasks (`Schedule.Service` COM), Registry, and JSON/INI tweaks directly with zero `powershell.exe` spawns plus parallel deadline-bounded probes for instant startup verification.
+- **6-Card Fail-Safe Cleaner, AppX Codec Shield & AMD Adrenalin Tweaks**: Condenses Cleaner into 6 clean grouped cards isolating logs/crash reports as opt-in with category-level exception isolation, shields all 12 Windows media codecs (HEVC/AV1/VP9/HEIF/etc.) in Debloat, adds safe AMD Radeon Overlay/Capture Off and AMD User Experience Telemetry Off (never touching `AMD External Events Utility` or `AMD Crash Defender`), unlocks 4 AC-only Maximum CPU tweaks for laptops, and upgrades Core Esports OS Scheduling to verified `SystemResponsiveness=10` & `NetworkThrottlingIndex=70`.
+- **Safe Background Process Lowerer, Interactive System Tools & PC Crash Doctor**: Lowers safe background updaters/telemetry to `BelowNormal` priority with exact restoration while strictly shielding audio drivers, Voicemod, Discord, KeyEngine, StarDesk, GPU drivers, and anti-cheats; interactive modal pop-ups for Mic Isolation, Crash & Lag Doctor, Damage Scanner, DNS Flush, and Driver Cleanup.
 
 ## Safety & Anti-Cheat Architecture
 - Zero unsigned kernel filter drivers, zero Interception/HidHide/HIDUSBF installs, zero BCD mutations, and zero Defender/Firewall/UAC/VBS/HVCI/TDR tampering.

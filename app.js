@@ -1,8 +1,8 @@
 'use strict';
 
 (function () {
-  const DEFAULT_VERSION = '3.7.7';
-  const DEFAULT_DOWNLOAD_PATH = 'downloads/PlanetTweaks_Setup_v3.7.7_Latest.exe';
+  const DEFAULT_VERSION = '3.7.8';
+  const DEFAULT_DOWNLOAD_PATH = 'downloads/PlanetTweaks_Setup_v3.7.8_Latest.exe';
   let currentSha256 = '';
   let currentDownloadHref = DEFAULT_DOWNLOAD_PATH;
 
@@ -42,7 +42,7 @@
         shaBox.textContent = 'SHA-256: ' + currentSha256;
       }
     } catch (_) {
-      // Keep clean static v3.7.7 defaults if offline
+      // Keep clean static v3.7.8 defaults if offline
     }
   }
 
@@ -157,7 +157,7 @@
 
       if (checked.engine) {
         active++;
-        lines.push({ ln: 'C++', key: 'KeyEngine.exe (Schema v4) -> ', next: 'Single-Hook Native C++20 Engine + 11 Macros + Universal HID Controllers', prev: 'Off (stock keyboard/controller)', changed: true });
+        lines.push({ ln: 'C++', key: 'KeyEngine.exe (v5 / Schema v4) -> ', next: 'Single-Hook Native C++20 Engine + 12 Macros (incl. Mouse vs Scan-Code Drag Edit Test) + Universal HID Controllers', prev: 'Off (stock keyboard/controller)', changed: true });
       }
       if (checked.timer) {
         active++;
@@ -169,11 +169,11 @@
       }
       if (checked.sched) {
         active++;
-        lines.push({ ln: 'OS ', key: 'Core Esports OS Scheduling -> ', next: 'Win32PrioritySeparation=0x26, SystemResponsiveness=0, NetworkThrottlingIndex=0xFFFFFFFF', prev: 'Exact 3-value HKLM snapshot restore', changed: true });
+        lines.push({ ln: 'OS ', key: 'Core Esports OS Scheduling -> ', next: 'Win32PrioritySeparation=0x26, SystemResponsiveness=10, NetworkThrottlingIndex=70', prev: 'Exact 3-value HKLM snapshot restore', changed: true });
       }
       if (checked.repeat) {
         active++;
-        lines.push({ ln: 'KBD', key: 'Windows Repeat / Opt-In FilterKeys Pro -> ', next: 'Native 0/31 or Opt-In Flags=27 (Wait=0ms, Bounce=0ms)', prev: 'Exact SPI + 5-value snapshot restore', changed: true });
+        lines.push({ ln: 'KBD', key: 'Windows Repeat / Opt-In FilterKeys Pro -> ', next: 'Native 0/31 (FilterKeys Flags=122 stock) or strictly opt-in Repeat Pro', prev: 'Exact SPI + 5-value snapshot restore', changed: true });
       }
       if (checked.static) {
         active++;
